@@ -217,8 +217,8 @@
   .case-earlier summary{ list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; }
   .case-earlier summary::-webkit-details-marker{ display:none; }
   .case-earlier summary:focus-visible{ outline:2px solid var(--accent); outline-offset:6px; border-radius:6px; }
-  .case-earlier .chev{ display:inline-block; margin-left:4px; transition:transform .2s; }
-  .case-earlier[open] .chev{ transform:rotate(180deg); }
+  .case .go{ font-size:16px; color:var(--accent-deep); font-weight:600; white-space:nowrap; display:inline-block; transition:transform .2s; }
+  .case-earlier[open] .go{ transform:rotate(90deg); }
   .case-earlier[open]{ transform:none; box-shadow:6px 6px 0 var(--ink); border-color:var(--ink); }
   .earlier-log{ margin-top:22px; }
 
@@ -428,7 +428,7 @@
             <h3>From opportunity to product investment</h3>
             <p>The Scheduling Console journey, from identifying the opportunity and advocating for it to guiding design through delivery.</p>
           </div>
-          <span class="case-tag">Read case study →</span>
+          <span class="go" aria-hidden="true">→</span>
         </a>
         <!-- Hidden until the posts go out: restore by removing this comment wrapper
         <div class="case milestone">
@@ -452,7 +452,7 @@
               <h3>Earlier work</h3>
               <p>Hands-on work from my years as a full-stack product designer at Buildots, WeWork, Aqua and Citi, from research and flows to detailed UI.</p>
             </div>
-            <span class="case-tag">10 projects <span class="chev" aria-hidden="true">▾</span></span>
+            <span class="go" aria-hidden="true">→</span>
           </summary>
             <div class="log earlier-log">
               <a class="log-row" href="case-studies/buildots-web.pdf" target="_blank">
