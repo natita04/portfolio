@@ -88,7 +88,7 @@
 
   /* HERO */
   .hero{ padding:100px 0 70px; border-bottom:1px solid var(--line); }
-  .hero-grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:60px; align-items:start; }
+  .hero-grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:60px; align-items:center; }
   h1{
     font-family:'Sora', sans-serif; font-weight:700;
     font-size:60px; line-height:1.04; letter-spacing:-0.035em; margin-bottom:24px;
@@ -106,18 +106,9 @@
   .btn-ghost:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
   .btn-ghost:hover{ background:var(--ink); color:#fff; }
 
-  .id-card{
-    background:var(--surface); border:1px solid var(--line);
-    border-radius:16px; padding:20px; border-color:var(--ink); box-shadow:10px 10px 0 var(--accent);
-    transform:rotate(1deg);
-  }
-  .id-card img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:10px; margin-bottom:16px; }
-  .id-row{
-    display:flex; justify-content:space-between; font-size:13px;
-    color:var(--ink-soft); padding:8px 0; border-top:1px solid var(--line);
-  }
-  .id-row:first-of-type{ border-top:none; }
-  .id-row b{ color:var(--ink); font-weight:600; }
+  .portrait{ width:100%; max-width:440px; margin:0 auto; transform:translateY(-42px) rotate(3deg); }
+  .portrait img{ display:block; width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:50%;
+    -webkit-mask-image:radial-gradient(circle closest-side, #000 82%, transparent 100%); mask-image:radial-gradient(circle closest-side, #000 82%, transparent 100%); }
 
   section{ padding:84px 0; }
   section.bordered{ border-bottom:1px solid var(--line); }
@@ -345,6 +336,7 @@
   }
   @media (max-width:860px){
     .hero-grid{ grid-template-columns:1fr; }
+    .portrait{ transform:rotate(3deg); max-width:340px; }
     .pillars{ grid-template-columns:1fr; }
     .bench-card{ grid-template-columns:1fr; gap:10px; }
     .contact-grid{ grid-template-columns:1fr; }
@@ -378,17 +370,14 @@
     <div class="hero-grid">
       <div>
         <h1>Design leadership that turns <em>complexity</em> into a roadmap teams can actually run on.</h1>
-        <p class="hero-sub hero-sub-lead">Hola! I&rsquo;m Nati, Senior Director of Product Design at Salesforce.</p>
+        <p class="hero-sub hero-sub-lead">Hola! I&rsquo;m Nati, Senior Director of Product Design at Salesforce. Based in Tel Aviv, Israel. Currently on maternity leave.</p>
         <p class="hero-sub">I build and grow design teams, shape product strategy, and help organizations turn complex challenges into meaningful experiences. My work spans enterprise products, AI-powered workflows, and the people who bring them to life.</p>
         <div class="hero-cta">
           <a class="btn btn-ghost" href="cv/">Download CV</a>
         </div>
       </div>
-      <div class="id-card">
-        <img src="images/nati.jpg" alt="Nati Asher">
-        <div class="id-row"><span>Role</span><b>Sr. Director, Product Design</b></div>
-        <div class="id-row"><span>Company</span><b>Salesforce</b></div>
-        <div class="id-row"><span>Based in</span><b>Israel</b></div>
+      <div class="portrait">
+        <img src="images/nati-2.webp" alt="Nati Asher">
       </div>
     </div>
   </div>
