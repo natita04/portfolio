@@ -118,7 +118,6 @@
     text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:8px;
   }
   .section-head h2{ font-family:'Sora', sans-serif; font-weight:700; font-size:36px; line-height:1.15; letter-spacing:-0.025em; max-width:780px; }
-  .section-head .kicker::before{ content:""; display:inline-block; width:22px; height:2px; background:currentColor; vertical-align:middle; margin-right:10px; }
   .section-head p{ color:var(--ink-soft); font-size:15px; margin-top:10px; max-width:560px; }
 
   .content-col{ padding-left:56px; }
@@ -127,7 +126,7 @@
   [hidden]{ display:none !important; }
   #background, #work{ --accent:var(--orange); --accent-deep:var(--orange-deep); --accent-tint:var(--orange-tint); }
   #pillars, #writing{ --accent:var(--lilac-deep); --accent-deep:var(--lilac-deep); --accent-tint:var(--lilac); }
-  #bench, .personal{ --accent:var(--red); --accent-deep:var(--red-deep); --accent-tint:var(--red-tint); }
+  .personal{ --accent:var(--red); --accent-deep:var(--red-deep); --accent-tint:var(--red-tint); }
   #work .log-row .arrow{ color:var(--accent-deep); }
 
   /* BACKGROUND BAND */
@@ -205,14 +204,26 @@
   }
   .case-tag.case-tag-soon, #work .case-tag.case-tag-soon{ color:var(--ink-soft); background:#ECEAED; }
   a.case{ text-decoration:none; color:inherit; }
+  .case.milestone::before{ display:none; }
   details.case{ display:block; }
-  .case-earlier summary{ list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; }
+  /* Earlier work: outlined card that expands into a grid of project cards */
+  details.case-earlier{ padding:0; overflow:hidden; }
+  .case-earlier summary{ list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; padding:26px 28px; }
   .case-earlier summary::-webkit-details-marker{ display:none; }
-  .case-earlier summary:focus-visible{ outline:2px solid var(--accent); outline-offset:6px; border-radius:6px; }
-  .case .go{ font-size:16px; color:var(--accent-deep); font-weight:600; white-space:nowrap; display:inline-block; transition:transform .2s; }
+  .case-earlier summary:focus-visible{ outline:2px solid var(--accent); outline-offset:-4px; border-radius:14px; }
+  .case-earlier .go{ display:inline-block; transition:transform .2s; }
   .case-earlier[open] .go{ transform:rotate(90deg); }
-  .case-earlier[open]{ transform:none; box-shadow:6px 6px 0 var(--ink); border-color:var(--ink); }
-  .earlier-log{ margin-top:22px; }
+  .case-earlier[open] summary{ border-bottom:1px solid var(--line); }
+  .earlier-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:26px 22px; padding:26px 28px 32px; }
+  .earlier-card{ display:flex; flex-direction:column; text-decoration:none; color:var(--ink); }
+  .earlier-thumb{ aspect-ratio:4/3; border-radius:12px; background:#F1ECEC; overflow:hidden; padding:14px 14px 0; transition:background .2s; }
+  .earlier-thumb img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top; border-radius:4px 4px 0 0; box-shadow:0 2px 10px rgba(27,22,32,.12); }
+  .earlier-card:hover .earlier-thumb{ background:var(--accent-tint); }
+  .earlier-card h4{ font-family:'Sora',sans-serif; font-size:18px; font-weight:600; margin:10px 0 2px; }
+  .earlier-year{ font-size:13.5px; color:var(--ink-soft); margin-bottom:10px; }
+  .earlier-card .case-tag{ align-self:flex-start; margin-top:16px; }
+  .earlier-card .view{ margin-top:auto; font-size:14px; font-weight:500; }
+  .earlier-card:hover .view{ color:var(--accent-deep); }
 
   /* WRITING LOG */
   .log{ border-top:1px solid var(--line); }
@@ -221,10 +232,13 @@
     padding:17px 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--ink);
   }
   .log-row:hover .log-title{ color:var(--accent-deep); }
-  .log-title{ font-size:15.5px; font-weight:500; transition:color .15s; }
-  .log-row .arrow{ color:var(--accent); font-size:14px; flex-shrink:0; }
+  .log-title{ font-size:15px; font-weight:500; transition:color .15s; }
+  .log-row .arrow{ display:inline-block; margin-left:3px; color:inherit; transition:transform .2s; }
+  .log-row:hover .arrow{ transform:translate(2px,-2px); }
   .log-end{ display:flex; align-items:center; gap:14px; flex-shrink:0; }
-  .log-src{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft); }
+  .log-src{ font-size:15px; font-weight:500; white-space:nowrap; }
+  .log-link{ color:var(--ink); border-bottom:1px solid transparent; transition:color .2s, border-color .2s; }
+  .log-row:hover .log-link{ color:var(--accent-deep); border-color:var(--accent-deep); }
   .log-year{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); margin-left:10px; }
   .log-tag{ margin-left:10px; vertical-align:2px; }
   .log-co{ font-size:13px; color:var(--ink-soft); margin-left:auto; white-space:nowrap; }
@@ -258,40 +272,6 @@
   .podcast h3 [lang="he"]{ font-family:'Rubik', sans-serif; font-weight:700; font-size:26px; }
   .podcast p{ font-size:14px; color:#B9AFBD; max-width:560px; }
   .podcast .go{ font-size:13px; font-weight:600; color:#fff; white-space:nowrap; }
-
-  /* BENCH BAND */
-  #bench{
-    position:relative; overflow:hidden; background-color:var(--red-tint);
-    background-image:repeating-linear-gradient(135deg, rgba(224,68,58,0.12) 0 1px, transparent 1px 18px);
-  }
-  #bench::before{
-    content:""; position:absolute; left:-120px; bottom:-140px; width:360px; height:360px; pointer-events:none;
-    border:2px solid rgba(224,68,58,0.45); border-radius:40% 60% 55% 45% / 50% 40% 60% 50%; transform:rotate(-12deg);
-  }
-  #bench::after{
-    content:""; position:absolute; right:8%; top:48px; width:120px; height:120px; pointer-events:none;
-    background-image:radial-gradient(rgba(224,68,58,0.5) 2px, transparent 2.5px); background-size:16px 16px;
-  }
-  #bench .wrap{ z-index:1; }
-  #bench .kicker{ color:var(--red-deep); }
-  #bench .milestone::before{ background:var(--red-tint); border-color:var(--red-deep); }
-  #bench .bench-card{ border-color:rgba(224,68,58,0.25); }
-  #bench .bench-card:hover{ border-color:var(--ink); box-shadow:6px 6px 0 var(--red); }
-  #bench .bench-card .go{ color:var(--red-deep); }
-  #bench .case-tag{ color:var(--red-deep); background:var(--red-tint); }
-
-  /* BENCH */
-  .bench{ display:grid; grid-template-columns:1fr; gap:16px; }
-  .bench-card{
-    background:var(--surface); border:1px solid var(--line); border-radius:14px;
-    padding:22px 26px; text-decoration:none; color:var(--ink); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto; align-items:center; gap:12px 32px;
-    transition:border-color .15s, transform .15s, box-shadow .15s;
-  }
-  .bench-card:hover{ border-color:var(--ink); transform:translate(-3px,-3px); box-shadow:6px 6px 0 var(--accent); }
-  .bench-card h4{ font-family:'Sora', sans-serif; font-size:16px; }
-  .bench-desc{ font-size:14px; line-height:1.55; color:var(--ink-soft); }
-  .bench-card .go{ font-size:16px; color:var(--accent-deep); font-weight:600; white-space:nowrap; text-align:right; }
-  .bench-tag{ margin-left:8px; vertical-align:2px; }
 
   /* PERSONAL */
   .personal{
@@ -346,9 +326,9 @@
   .fcur{ position:fixed; left:0; top:0; pointer-events:none; z-index:1000; opacity:0; transition:opacity .2s; will-change:transform; }
   .fcur.on{ opacity:1; }
   .fcur i{ position:absolute; display:block; border-radius:50%; transform:translate(-50%,-50%); transition:width .2s, height .2s, background .2s; }
-  .fcur .ring{ width:38px; height:38px; border:1.5px solid var(--pink); }
-  .fcur .pt{ width:6px; height:6px; background:var(--pink); }
-  .fcur.hov .ring{ width:56px; height:56px; background:rgba(194,27,107,.10); }
+  .fcur .ring{ width:38px; height:38px; border:1.5px solid var(--ink); }
+  .fcur .pt{ width:6px; height:6px; background:var(--ink); }
+  .fcur.hov .ring{ width:56px; height:56px; background:rgba(27,22,32,.08); }
   @media (hover:hover) and (pointer:fine){ html.has-fcur, html.has-fcur *{ cursor:none !important; } }
   .foot-name{ position:relative; margin-top:56px; overflow:hidden; }
   .foot-name canvas{ display:block; width:100%; }
@@ -367,7 +347,6 @@
     .hero-grid{ grid-template-columns:1fr; }
     .portrait{ transform:rotate(3deg); max-width:320px; }
     .pillars{ grid-template-columns:1fr; }
-    .bench-card{ grid-template-columns:1fr; gap:10px; }
     .contact-grid{ grid-template-columns:1fr; }
     .case, .case-earlier summary{ grid-template-columns:1fr; }
     .podcast{ grid-template-columns:1fr; }
@@ -388,7 +367,7 @@
     </a>
     <nav>
       <ul>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="ai-lab/">AI Lab</a></li>
       </ul>
     </nav>
   </div>
@@ -399,7 +378,7 @@
     <div class="hero-grid">
       <div>
         <h1>Design leadership that turns <em>complexity</em> into a roadmap teams can actually run on.</h1>
-        <p class="hero-sub hero-sub-lead">Hola! I&rsquo;m Nati, Senior Director of Product Design at Salesforce.</p>
+        <p class="hero-sub hero-sub-lead">I&rsquo;m Nati, Senior Director of Product Design at Salesforce.</p>
         <p class="hero-sub">I build and grow design teams, shape product strategy, and help organizations turn complex challenges into meaningful experiences. My work spans enterprise products, AI-powered workflows, and the people who bring them to life.</p>
         <div class="hero-cta">
           <a class="btn btn-ghost" href="cv/">Check out CV</a>
@@ -433,8 +412,7 @@
   </div>
 </section>
 
-<!-- Case studies section hidden until the case studies are ready: remove the `hidden` attribute below to show it again. -->
-<section class="bordered" id="work" hidden>
+<section class="bordered" id="work">
   <div class="wrap">
     <div class="thread"></div>
     <div class="section-head milestone">
@@ -443,14 +421,14 @@
     </div>
     <div class="content-col">
       <div class="milestones">
-        <a class="case milestone" href="case-studies/scheduling-console/">
+        <!-- Scheduling Console is not public yet: to publish, swap this div for <a class="case milestone" href="case-studies/scheduling-console/"> and replace the tag with <span class="go" aria-hidden="true">→</span> -->
+        <div class="case milestone">
           <div>
             <h3>From opportunity to product investment</h3>
             <p>The Scheduling Console journey, from identifying the opportunity and advocating for it to guiding design through delivery.</p>
           </div>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <!-- Hidden until the posts go out: restore by removing this comment wrapper
+          <span class="case-tag case-tag-soon">Coming soon</span>
+        </div>
         <div class="case milestone">
           <div>
             <h3>Building a design team that scales</h3>
@@ -465,67 +443,86 @@
           </div>
           <span class="case-tag case-tag-soon">Coming soon</span>
         </div>
-        -->
         <details class="case case-earlier milestone">
           <summary>
             <div>
               <h3>Earlier work</h3>
-              <p>Hands-on work from my years as a full-stack product designer at Buildots, WeWork, Aqua and Citi, from research and flows to detailed UI.</p>
+              <p>The hands-on work that built my foundation as a full-stack product designer</p>
             </div>
             <span class="go" aria-hidden="true">→</span>
           </summary>
-            <div class="log earlier-log">
-              <a class="log-row" href="case-studies/buildots-web.pdf" target="_blank">
-                <span class="log-title">Buildots Web<span class="log-year">2020</span></span>
-                <span class="log-co">Buildots</span>
-                <span class="arrow">PDF →</span>
-              </a>
-              <a class="log-row" href="case-studies/buildots-ipad-app.pdf" target="_blank">
-                <span class="log-title">Buildots iPad App<span class="log-year">2020–21</span></span>
-                <span class="log-co">Buildots</span>
-                <span class="arrow">PDF →</span>
-              </a>
-              <a class="log-row" href="case-studies/wework-account-manager.pdf" target="_blank">
-                <span class="log-title">WeWork Account Manager<span class="log-year">2019</span></span>
-                <span class="log-co">WeWork</span>
-                <span class="arrow">PDF →</span>
-              </a>
-              <a class="log-row" href="case-studies/wework-community-tools.pdf" target="_blank">
-                <span class="log-title">WeWork Community Tools<span class="log-year">2019</span></span>
-                <span class="log-co">WeWork</span>
-                <span class="arrow">PDF →</span>
-              </a>
-              <a class="log-row" href="case-studies/aqua-container-security-platform.pdf" target="_blank">
-                <span class="log-title">Aqua Container Security Platform<span class="log-year">2018</span></span>
-                <span class="log-co">Aqua Security</span>
-                <span class="arrow">PDF →</span>
-              </a>
-              <a class="log-row" href="case-studies/aqua-website.pdf" target="_blank">
-                <span class="log-title">Website for Aqua Security<span class="log-year">2018</span></span>
-                <span class="log-co">Aqua Security</span>
-                <span class="arrow">PDF →</span>
-              </a>
-              <a class="log-row" href="case-studies/citi-vantage-trading-tool.pdf" target="_blank">
-                <span class="log-title">Vantage Trading Tool<span class="log-year">2017</span></span>
-                <span class="log-co">Citi</span>
-                <span class="arrow">PDF →</span>
-              </a>
-              <a class="log-row" href="case-studies/citi-mfa-login.pdf" target="_blank">
-                <span class="log-title">MFA Login<span class="log-year">2017</span></span>
-                <span class="log-co">Citi</span>
-                <span class="arrow">PDF →</span>
-              </a>
-              <a class="log-row" href="case-studies/citi-arena-bonds-trading.pdf" target="_blank">
-                <span class="log-title">Arena Bonds Trading<span class="log-year">2017</span></span>
-                <span class="log-co">Citi</span>
-                <span class="arrow">PDF →</span>
-              </a>
-              <a class="log-row" href="case-studies/citibuddy-chatbot.pdf" target="_blank">
-                <span class="log-title">CitiBuddy Chatbot<span class="log-year">2017</span></span>
-                <span class="log-co">Citi</span>
-                <span class="arrow">PDF →</span>
-              </a>
-            </div>
+          <div class="earlier-grid">
+          <a class="earlier-card" href="case-studies/buildots-ipad-app.pdf" target="_blank">
+            <div class="earlier-thumb"><img src="case-studies/thumbs/buildots-ipad-app.jpg" alt="" loading="lazy"></div>
+            <span class="case-tag">Buildots</span>
+            <h4>Buildots iPad App</h4>
+            <span class="earlier-year">2021</span>
+            <span class="view">View case study &rarr;</span>
+          </a>
+          <a class="earlier-card" href="case-studies/buildots-web.pdf" target="_blank">
+            <div class="earlier-thumb"><img src="case-studies/thumbs/buildots-web.jpg" alt="" loading="lazy"></div>
+            <span class="case-tag">Buildots</span>
+            <h4>Buildots Web</h4>
+            <span class="earlier-year">2020</span>
+            <span class="view">View case study &rarr;</span>
+          </a>
+          <a class="earlier-card" href="case-studies/wework-account-manager.pdf" target="_blank">
+            <div class="earlier-thumb"><img src="case-studies/thumbs/wework-account-manager.jpg" alt="" loading="lazy"></div>
+            <span class="case-tag">WeWork</span>
+            <h4>WeWork Account Manager</h4>
+            <span class="earlier-year">2019</span>
+            <span class="view">View case study &rarr;</span>
+          </a>
+          <a class="earlier-card" href="case-studies/wework-community-tools.pdf" target="_blank">
+            <div class="earlier-thumb"><img src="case-studies/thumbs/wework-community-tools.jpg" alt="" loading="lazy"></div>
+            <span class="case-tag">WeWork</span>
+            <h4>WeWork Community Tools</h4>
+            <span class="earlier-year">2019</span>
+            <span class="view">View case study &rarr;</span>
+          </a>
+          <a class="earlier-card" href="case-studies/aqua-container-security-platform.pdf" target="_blank">
+            <div class="earlier-thumb"><img src="case-studies/thumbs/aqua-container-security-platform.jpg" alt="" loading="lazy"></div>
+            <span class="case-tag">Aqua Security</span>
+            <h4>Aqua Container Security Platform</h4>
+            <span class="earlier-year">2018</span>
+            <span class="view">View case study &rarr;</span>
+          </a>
+          <a class="earlier-card" href="case-studies/aqua-website.pdf" target="_blank">
+            <div class="earlier-thumb"><img src="case-studies/thumbs/aqua-website.jpg" alt="" loading="lazy"></div>
+            <span class="case-tag">Aqua Security</span>
+            <h4>Website for Aqua Security</h4>
+            <span class="earlier-year">2018</span>
+            <span class="view">View case study &rarr;</span>
+          </a>
+          <a class="earlier-card" href="case-studies/citi-vantage-trading-tool.pdf" target="_blank">
+            <div class="earlier-thumb"><img src="case-studies/thumbs/citi-vantage-trading-tool.jpg" alt="" loading="lazy"></div>
+            <span class="case-tag">Citi</span>
+            <h4>Vantage Trading Tool</h4>
+            <span class="earlier-year">2017</span>
+            <span class="view">View case study &rarr;</span>
+          </a>
+          <a class="earlier-card" href="case-studies/citi-mfa-login.pdf" target="_blank">
+            <div class="earlier-thumb"><img src="case-studies/thumbs/citi-mfa-login.jpg" alt="" loading="lazy"></div>
+            <span class="case-tag">Citi</span>
+            <h4>MFA Login</h4>
+            <span class="earlier-year">2017</span>
+            <span class="view">View case study &rarr;</span>
+          </a>
+          <a class="earlier-card" href="case-studies/citi-arena-bonds-trading.pdf" target="_blank">
+            <div class="earlier-thumb"><img src="case-studies/thumbs/citi-arena-bonds-trading.jpg" alt="" loading="lazy"></div>
+            <span class="case-tag">Citi</span>
+            <h4>Arena Bonds Trading</h4>
+            <span class="earlier-year">2017</span>
+            <span class="view">View case study &rarr;</span>
+          </a>
+          <a class="earlier-card" href="case-studies/citibuddy-chatbot.pdf" target="_blank">
+            <div class="earlier-thumb"><img src="case-studies/thumbs/citibuddy-chatbot.jpg" alt="" loading="lazy"></div>
+            <span class="case-tag">Citi</span>
+            <h4>CitiBuddy Chatbot</h4>
+            <span class="earlier-year">2017</span>
+            <span class="view">View case study &rarr;</span>
+          </a>
+          </div>
         </details>
       </div>
     </div>
@@ -537,7 +534,7 @@
     <div class="thread"></div>
     <div class="section-head milestone">
       <span class="kicker">How I lead</span>
-      <h2>Leadership pillars</h2>
+      <h2>My leadership style</h2>
     </div>
     <div class="content-col">
       <div class="pillars">
@@ -578,47 +575,47 @@
       <div class="log">
         <a class="log-row" href="https://uxdesign.cc/6-things-i-wish-product-design-candidates-would-ask-me-during-interviews-87d9f21d286e" target="_blank">
           <span class="log-title">Things I wish UX candidates would ask me during interviews <span class="case-tag log-tag">POPULAR</span></span>
-          <span class="log-end"><span class="log-src">Medium</span><span class="arrow">→</span></span>
+          <span class="log-end"><span class="log-src"><span class="log-link">Medium <span class="arrow">&nearr;</span></span></span></span>
         </a>
         <a class="log-row" href="https://bootcamp.uxdesign.cc/elevate-your-cv-insider-tips-from-a-decade-in-design-recruitment-8d6c62ffa9c8" target="_blank">
           <span class="log-title">Elevate your CV: insider tips from a decade in design recruitment</span>
-          <span class="log-end"><span class="log-src">Medium</span><span class="arrow">→</span></span>
+          <span class="log-end"><span class="log-src"><span class="log-link">Medium <span class="arrow">&nearr;</span></span></span></span>
         </a>
         <a class="log-row" href="https://uxdesign.cc/how-i-turned-from-being-a-ux-architect-into-a-product-designer-and-you-can-too-ed54e00bdac8" target="_blank">
           <span class="log-title">How I turned from being a UX architect into a product designer</span>
-          <span class="log-end"><span class="log-src">Medium</span><span class="arrow">→</span></span>
+          <span class="log-end"><span class="log-src"><span class="log-link">Medium <span class="arrow">&nearr;</span></span></span></span>
         </a>
         <a class="log-row" href="https://bootcamp.uxdesign.cc/7-things-i-learned-from-recording-7-podcast-chapters-on-ux-management-c0bc5a3b8d73" target="_blank">
           <span class="log-title">7 things I learned from recording 7 podcast chapters on UX management</span>
-          <span class="log-end"><span class="log-src">Medium</span><span class="arrow">→</span></span>
+          <span class="log-end"><span class="log-src"><span class="log-link">Medium <span class="arrow">&nearr;</span></span></span></span>
         </a>
         <a class="log-row" href="https://uxdesign.cc/the-decent-way-to-recruit-product-designers-ea1b60f42ad4" target="_blank">
           <span class="log-title">The decent way to recruit product designers</span>
-          <span class="log-end"><span class="log-src">Medium</span><span class="arrow">→</span></span>
+          <span class="log-end"><span class="log-src"><span class="log-link">Medium <span class="arrow">&nearr;</span></span></span></span>
         </a>
         <a class="log-row" href="https://bootcamp.uxdesign.cc/knowing-the-business-a-must-skill-for-young-product-designers-c44bc3823b4a" target="_blank">
           <span class="log-title">Knowing the business: a must-skill for young designers</span>
-          <span class="log-end"><span class="log-src">Medium</span><span class="arrow">→</span></span>
+          <span class="log-end"><span class="log-src"><span class="log-link">Medium <span class="arrow">&nearr;</span></span></span></span>
         </a>
         <a class="log-row" href="https://www.linkedin.com/posts/natiasher_i-just-finished-a-hiring-round-ive-activity-7457754267987275776-Lzyk" target="_blank">
           <span class="log-title">What I&rsquo;d want designers to know before sending me their portfolio</span>
-          <span class="log-end"><span class="log-src">LinkedIn</span><span class="arrow">→</span></span>
+          <span class="log-end"><span class="log-src"><span class="log-link">LinkedIn <span class="arrow">&nearr;</span></span></span></span>
         </a>
         <a class="log-row" href="https://www.linkedin.com/posts/natiasher_i-may-be-a-little-obsessed-about-ai-these-activity-7450815430237134848-axto" target="_blank">
           <span class="log-title">Why AI landed at the right stage of my career</span>
-          <span class="log-end"><span class="log-src">LinkedIn</span><span class="arrow">→</span></span>
+          <span class="log-end"><span class="log-src"><span class="log-link">LinkedIn <span class="arrow">&nearr;</span></span></span></span>
         </a>
         <a class="log-row" href="https://www.linkedin.com/posts/natiasher_no-big-insight-here-today-just-actually-activity-7458928651686998016-K1Gq" target="_blank">
           <span class="log-title">Grateful for the times we are living in</span>
-          <span class="log-end"><span class="log-src">LinkedIn</span><span class="arrow">→</span></span>
+          <span class="log-end"><span class="log-src"><span class="log-link">LinkedIn <span class="arrow">&nearr;</span></span></span></span>
         </a>
         <a class="log-row" href="https://www.linkedin.com/posts/natiasher_back-in-2012-i-was-a-young-designer-looking-share-7172667632041508864-v1NX" target="_blank">
           <span class="log-title">The interview where I stood up and left, and why I&rsquo;m proud of it</span>
-          <span class="log-end"><span class="log-src">LinkedIn</span><span class="arrow">→</span></span>
+          <span class="log-end"><span class="log-src"><span class="log-link">LinkedIn <span class="arrow">&nearr;</span></span></span></span>
         </a>
         <a class="log-row" href="https://www.linkedin.com/posts/natiasher_ive-been-loving-claude-and-the-claude-tips-share-7446639836142190592-jl_j" target="_blank">
           <span class="log-title">Tip carousels, AI slop, and the cognitive debt of leaning on AI</span>
-          <span class="log-end"><span class="log-src">LinkedIn</span><span class="arrow">→</span></span>
+          <span class="log-end"><span class="log-src"><span class="log-link">LinkedIn <span class="arrow">&nearr;</span></span></span></span>
         </a>
       </div>
       <a class="podcast" href="https://www.youtube.com/playlist?list=PLcNbLNCXcHXA" target="_blank">
@@ -631,46 +628,6 @@
         </div>
         <span class="go">Listen on YouTube →</span>
       </a>
-    </div>
-  </div>
-</section>
-
-<section id="bench">
-  <div class="wrap">
-    <div class="thread"></div>
-    <div class="section-head milestone">
-      <span class="kicker">Just for fun</span>
-      <h2>Side projects</h2>
-      <p>Building things on my own time keeps my design skills sharp beyond my day-to-day work, from idea to shipped product.</p>
-    </div>
-    <div class="content-col">
-      <div class="bench">
-        <a class="bench-card" href="https://getkiddoz.app" target="_blank">
-          <h4>Kiddoz <span class="case-tag bench-tag">Now in Beta</span></h4>
-          <p class="bench-desc">A private space for families to save their kids&rsquo; stories, photos and first moments, together with the people who love them.</p>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <a class="bench-card" href="https://money-audit-delta.vercel.app/sample" target="_blank">
-          <h4>Personal Money Audit</h4>
-          <p class="bench-desc">A clear view of where the money goes: spending by category, income, savings and investments over time. The link opens a sample with demo data.</p>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <a class="bench-card" href="https://health-tracker-one-weld.vercel.app/" target="_blank">
-          <h4>Health Tracker</h4>
-          <p class="bench-desc">A daily health plan with a weight log and streaks to keep me going.</p>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <a class="bench-card" href="https://hof-ashkelon-01.vercel.app/" target="_blank">
-          <h4>Hof Ashkelon</h4>
-          <p class="bench-desc">A volunteering project with a group of social workers, to help them pitch the solution they need to the government. The prototype makes it easy to attend cases in both regular and emergency situations, and to hand over and follow up on cases between social workers.</p>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <a class="bench-card" href="https://workout-timer-self-theta.vercel.app/" target="_blank">
-          <h4>Workout Timer for Circuit Training</h4>
-          <p class="bench-desc">A configurable timer for circuit workouts, built for my own training sessions.</p>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-      </div>
     </div>
   </div>
 </section>

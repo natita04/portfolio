@@ -27,7 +27,8 @@
   .btn{ display:inline-block; text-decoration:none; font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.04em; text-transform:uppercase; color:#fff; background:var(--ink); border:0; border-radius:24px; padding:11px 20px; cursor:pointer; transition:background .15s; }
   .btn:hover{ background:var(--pink); }
 
-  .sheet{ max-width:860px; margin:20px auto 56px; background:linear-gradient(180deg,var(--pink-tint) 0,var(--surface) 340px) var(--surface); border:1px solid var(--line); border-radius:12px; padding:56px 64px; }
+  .sheet{ max-width:860px; margin:20px auto 56px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:56px 64px; position:relative; isolation:isolate; }
+  .sheet::before{ content:""; position:absolute; left:0; right:0; top:0; height:340px; z-index:-1; pointer-events:none; border-radius:12px 12px 0 0; background-image:linear-gradient(rgba(194,27,107,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(194,27,107,.16) 1px,transparent 1px); background-size:32px 32px; -webkit-mask-image:linear-gradient(180deg,#000 0,transparent 100%); mask-image:linear-gradient(180deg,#000 0,transparent 100%); }
   h1{ font-family:'Cedarville Cursive',cursive; font-size:54px; font-weight:400; line-height:1.1; }
   .role{ margin-top:8px; font-family:'Sora',sans-serif; font-size:16px; font-weight:500; color:var(--pink-deep); }
   .summary{ margin-top:22px; display:grid; gap:10px; color:var(--ink); }
@@ -59,11 +60,12 @@
     .talks li{ flex-direction:column; gap:0; }
   }
 
-  @page{ size:A4; margin:0; }
+  @page{ size:A4; margin:12mm 0; }
+  @page :first{ margin:0 0 12mm; }
   @media print{
     body{ background:transparent; font-size:9.6pt; line-height:1.38; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     .bar{ display:none; }
-    html{ background:linear-gradient(180deg,var(--pink-tint) 0,#fff 95mm) no-repeat; }
+    .sheet::before{ height:95mm; border-radius:0; background-size:8mm 8mm; }
     .sheet{ margin:0; max-width:none; border:0; border-radius:0; padding:12mm 14mm 12mm; background:none; }
     h1{ font-size:38pt; }
     section{ margin-top:10px; padding-top:8px; break-inside:avoid; }
@@ -75,7 +77,6 @@
     h2{ margin-bottom:8px; }
     .job + .job{ margin-top:15px; }
     #pro{ break-inside:auto; }
-    #speaking{ break-before:page; margin-top:0; padding-top:12mm; }
     .contact a{ border:0; }
     a{ text-decoration:none; }
   }
@@ -105,6 +106,16 @@
       <a href="https://natiasher.medium.com/" target="_blank">Medium</a>
     </p>
   </header>
+
+  <section>
+    <h2>Core Expertise</h2>
+    <dl>
+      <div><dt>Leadership &amp; Organization</dt><dd>Design leadership, team building and scaling, talent development, mentoring, organizational culture, cross-functional leadership.</dd></div>
+      <div><dt>Strategy &amp; Product</dt><dd>Product strategy, design strategy, enterprise UX, stakeholder alignment, roadmap development, business-oriented design, complex workflows.</dd></div>
+      <div><dt>AI &amp; Innovation</dt><dd>AI-powered product experiences, conversational interfaces, AI-assisted design workflows, rapid prototyping, emerging technologies.</dd></div>
+      <div><dt>Design Foundations</dt><dd>User research, interaction design, information architecture, design systems, usability, behavioral design.</dd></div>
+    </dl>
+  </section>
 
   <section id="pro">
     <h2>Professional Experience</h2>
@@ -151,28 +162,6 @@
     </div>
   </section>
 
-  <section id="speaking">
-    <h2>Selected Speaking &amp; Thought Leadership</h2>
-    <p class="note">Active contributor to the design community through public speaking, writing, mentoring, and a podcast exploring the realities of UX management.</p>
-    <ul class="talks">
-      <li><span>Strategies to Speak Business and Elevate UX</span><span class="when">WebExpo, May 2024</span></li>
-      <li><span>Salesforce Design Best Practises</span><span class="when">CzechDreamin, May 2023</span></li>
-      <li><span>Prioritizing Design in Corporate Environments</span><span class="when">UXI Live, May 2023</span></li>
-      <li><span>Behavioral Design Principles</span><span class="when">Salesforce Internal, 2022</span></li>
-      <li><span>The Secret Tool to Successful International Products</span><span class="when">Startup Designers Webinar, 2020</span></li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Core Expertise</h2>
-    <dl>
-      <div><dt>Leadership &amp; Organization</dt><dd>Design leadership, team building and scaling, talent development, mentoring, organizational culture, cross-functional leadership.</dd></div>
-      <div><dt>Strategy &amp; Product</dt><dd>Product strategy, design strategy, enterprise UX, stakeholder alignment, roadmap development, business-oriented design, complex workflows.</dd></div>
-      <div><dt>AI &amp; Innovation</dt><dd>AI-powered product experiences, conversational interfaces, AI-assisted design workflows, rapid prototyping, emerging technologies.</dd></div>
-      <div><dt>Design Foundations</dt><dd>User research, interaction design, information architecture, design systems, usability, behavioral design.</dd></div>
-    </dl>
-  </section>
-
   <section>
     <h2>Education</h2>
     <div class="job">
@@ -183,6 +172,18 @@
       <h3>B.A Instructional Design</h3>
       <p class="when">Holon Institute of Technology, Israel, 2009 &ndash; 2012</p>
     </div>
+  </section>
+
+  <section id="speaking">
+    <h2>Selected Speaking &amp; Thought Leadership</h2>
+    <p class="note">Active contributor to the design community through public speaking, writing, mentoring, and a podcast exploring the realities of UX management.</p>
+    <ul class="talks">
+      <li><span>Strategies to Speak Business and Elevate UX</span><span class="when">WebExpo, May 2024</span></li>
+      <li><span>Salesforce Design Best Practises</span><span class="when">CzechDreamin, May 2023</span></li>
+      <li><span>Prioritizing Design in Corporate Environments</span><span class="when">UXI Live, May 2023</span></li>
+      <li><span>Behavioral Design Principles</span><span class="when">Salesforce Internal, 2022</span></li>
+      <li><span>The Secret Tool to Successful International Products</span><span class="when">Startup Designers Webinar, 2020</span></li>
+    </ul>
   </section>
 
   <section>
