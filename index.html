@@ -125,6 +125,7 @@
   .content-col{ padding-left:56px; }
 
   /* SECTION PALETTES */
+  [hidden]{ display:none !important; }
   #background, #work{ --accent:var(--orange); --accent-deep:var(--orange-deep); --accent-tint:var(--orange-tint); }
   #pillars, #writing{ --accent:var(--lilac-deep); --accent-deep:var(--lilac-deep); --accent-tint:var(--lilac); }
   #bench, .personal{ --accent:var(--red); --accent-deep:var(--red-deep); --accent-tint:var(--red-tint); }
@@ -405,7 +406,8 @@
   </div>
 </section>
 
-<section class="bordered" id="work">
+<!-- Case studies section hidden until the case studies are ready: remove the `hidden` attribute below to show it again. -->
+<section class="bordered" id="work" hidden>
   <div class="wrap">
     <div class="thread"></div>
     <div class="section-head milestone">
