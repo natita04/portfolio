@@ -96,7 +96,6 @@
   h1 em{ font-style:normal; color:var(--accent); background:linear-gradient(transparent 72%, var(--accent-tint) 72%); }
   .hero-sub{ font-size:18px; color:var(--ink-soft); max-width:530px; margin-bottom:32px; }
   .hero-sub-lead{ margin-bottom:12px; color:var(--ink); font-weight:500; }
-  .leave-tag{ display:inline-flex; align-items:center; gap:6px; margin-bottom:16px; padding:5px 12px; border-radius:999px; background:rgba(194,27,107,.08); border:1px solid var(--pink); color:var(--pink); font-size:13px; font-weight:600; }
   .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; }
   .btn{
     font-family:'Inter', sans-serif; font-size:14px; font-weight:600;
@@ -107,9 +106,9 @@
   .btn-ghost:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
   .btn-ghost:hover{ background:var(--ink); color:#fff; }
 
-  .portrait{ width:100%; max-width:440px; margin:0 auto; transform:translateY(-42px) rotate(3deg); }
-  .portrait img{ display:block; width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:50%;
-    -webkit-mask-image:radial-gradient(circle closest-side, #000 82%, transparent 100%); mask-image:radial-gradient(circle closest-side, #000 82%, transparent 100%); }
+  .portrait{ width:100%; max-width:380px; margin:0 auto; transform:translateY(-30px) rotate(3deg); background:var(--surface); padding:14px 14px 0; border:1px solid var(--line); border-radius:6px; box-shadow:0 18px 40px rgba(27,22,32,.14), 0 2px 6px rgba(27,22,32,.08); }
+  .portrait img{ display:block; width:100%; aspect-ratio:1/1.05; object-fit:cover; object-position:center 20%; border-radius:2px; }
+  .portrait figcaption{ padding:18px 0 20px; text-align:center; font-family:'Sora',sans-serif; font-weight:600; font-size:15px; color:var(--ink); }
 
   section{ padding:84px 0; }
   section.bordered{ border-bottom:1px solid var(--line); }
@@ -307,7 +306,7 @@
     -webkit-mask-image:linear-gradient(90deg, #000, transparent 60%); mask-image:linear-gradient(90deg, #000, transparent 60%);
   }
   .personal .wrap{ z-index:1; width:100%; }
-  .personal .wrap{ padding-left:32px; }
+  .personal .wrap{ padding-left:88px; }
   .personal h2{ font-family:'Sora', sans-serif; font-size:26px; line-height:1.4; max-width:760px; }
   .personal .kicker{ color:#F6B8B2; font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; display:block; }
 
@@ -329,18 +328,30 @@
   footer{ border-top:1px solid var(--line); padding:24px 0; font-size:13px; color:var(--ink-soft); }
   .foot-brand{ display:inline-flex; align-items:center; gap:12px; }
   .foot-brand img{ display:block; border-radius:6px; }
-  /* Alternate footer (option to consider, inspired by a minimal link-row footer) */
-  .foot-alt{ border-top:1px solid var(--line); padding:44px 0 52px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-soft); }
+  /* Alternate footer (option to consider): info row + big cursive name made of dots */
+  .foot-alt{ border-top:1px solid var(--line); padding:84px 0 0; overflow:hidden; font-size:15px; }
   .foot-alt .wrap{ display:block; }
-  .foot-alt p{ margin:0 0 20px; }
+  .foot-alt .foot-row{ display:flex; justify-content:space-between; align-items:flex-start; padding-left:56px; gap:12px 24px; flex-wrap:wrap; }
+  .foot-alt p{ margin:0; }
   .foot-alt .heart{ display:inline-block; color:var(--pink); animation:beat 1.8s ease-in-out infinite; }
   @keyframes beat{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.25); } }
-  .foot-alt ul{ list-style:none; margin:0; padding:0; display:flex; justify-content:center; flex-wrap:wrap; gap:10px 28px; }
-  .foot-alt a, .foot-alt button{ font:inherit; color:var(--ink); background:none; border:0; padding:2px 0; cursor:pointer; text-decoration:none; position:relative; border-bottom:1.5px solid transparent; transition:color .2s, border-color .2s; }
-  .foot-alt a:hover, .foot-alt button:hover{ color:var(--pink); border-color:var(--pink); }
-  .foot-alt a span, .foot-alt button span{ display:inline-block; margin-left:4px; transition:transform .2s; }
-  .foot-alt a:hover span, .foot-alt button:hover span{ transform:translate(2px,-2px); }
+  .foot-alt ul{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 24px; padding-top:6px; }
+  .foot-alt a{ color:var(--ink); text-decoration:none; font-weight:500; border-bottom:1px solid transparent; transition:color .2s, border-color .2s; }
+  .foot-alt a:hover{ color:var(--pink); border-color:var(--pink); }
+  .foot-alt a span{ display:inline-block; margin-left:3px; transition:transform .2s; }
+  .foot-alt a:hover span{ transform:translate(2px,-2px); }
   .foot-alt a.dl:hover span{ transform:translateY(2px); }
+  .foot-alt .milestone::before{ left:-94px; }
+  /* Custom cursor (ring + dot) for the whole page, fine-pointer devices only */
+  .fcur{ position:fixed; left:0; top:0; pointer-events:none; z-index:1000; opacity:0; transition:opacity .2s; will-change:transform; }
+  .fcur.on{ opacity:1; }
+  .fcur i{ position:absolute; display:block; border-radius:50%; transform:translate(-50%,-50%); transition:width .2s, height .2s, background .2s; }
+  .fcur .ring{ width:38px; height:38px; border:1.5px solid var(--pink); }
+  .fcur .pt{ width:6px; height:6px; background:var(--pink); }
+  .fcur.hov .ring{ width:56px; height:56px; background:rgba(194,27,107,.10); }
+  @media (hover:hover) and (pointer:fine){ html.has-fcur, html.has-fcur *{ cursor:none !important; } }
+  .foot-name{ position:relative; margin-top:56px; overflow:hidden; }
+  .foot-name canvas{ display:block; width:100%; }
   @media (prefers-reduced-motion:reduce){ .foot-alt .heart{ animation:none; } }
   footer .wrap{ display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
 
@@ -348,10 +359,13 @@
     .thread{ display:none; }
     .section-head, .content-col, .contact-grid{ padding-left:0; }
     .milestone::before{ display:none; }
+    .foot-alt .foot-row{ padding-left:0; }
+    .foot-alt ul{ justify-content:flex-start; }
+    .personal .wrap{ padding-left:32px; }
   }
   @media (max-width:860px){
     .hero-grid{ grid-template-columns:1fr; }
-    .portrait{ transform:rotate(3deg); max-width:340px; }
+    .portrait{ transform:rotate(3deg); max-width:320px; }
     .pillars{ grid-template-columns:1fr; }
     .bench-card{ grid-template-columns:1fr; gap:10px; }
     .contact-grid{ grid-template-columns:1fr; }
@@ -385,16 +399,16 @@
     <div class="hero-grid">
       <div>
         <h1>Design leadership that turns <em>complexity</em> into a roadmap teams can actually run on.</h1>
-        <p class="hero-sub hero-sub-lead">Hola! I&rsquo;m Nati, Senior Director of Product Design at Salesforce. Based in Tel Aviv, Israel.</p>
-        <span class="leave-tag">&#128118; Currently on maternity leave</span>
+        <p class="hero-sub hero-sub-lead">Hola! I&rsquo;m Nati, Senior Director of Product Design at Salesforce.</p>
         <p class="hero-sub">I build and grow design teams, shape product strategy, and help organizations turn complex challenges into meaningful experiences. My work spans enterprise products, AI-powered workflows, and the people who bring them to life.</p>
         <div class="hero-cta">
-          <a class="btn btn-ghost" href="cv/">Download CV</a>
+          <a class="btn btn-ghost" href="cv/">Check out CV</a>
         </div>
       </div>
-      <div class="portrait">
+      <figure class="portrait" style="margin-left:auto;margin-right:auto">
         <img src="images/nati-2.webp" alt="Nati Asher">
-      </div>
+        <figcaption>Shalom from Tel Aviv &#127470;&#127473;</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -670,59 +684,94 @@
   </div>
 </section>
 
-<section id="contact">
+<footer class="foot-alt" id="contact">
   <div class="wrap">
     <div class="thread"></div>
-    <div class="contact-grid">
+    <div class="foot-row">
       <div class="milestone">
         <span class="kicker" style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--pink-deep); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:10px;">Let's talk</span>
-        <h2 style="font-family:'Sora',sans-serif; font-size:28px; line-height:1.3;">Open to conversations about design leadership, scaling design orgs, or your next hire.</h2>
-        <div class="contact-direct">
-          <a href="mailto:nati04@gmail.com">nati04@gmail.com</a>
-          <a href="tel:+972543124112">+972 54 312 4112</a>
-        </div>
+        <h2 style="font-family:'Sora',sans-serif; font-size:28px; line-height:1.3; max-width:560px; color:var(--ink);">Open to conversations about design leadership, scaling design orgs, or your next hire.</h2>
       </div>
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/natiasher/" target="_blank">LinkedIn <span>→</span></a>
-        <a href="https://natiasher.medium.com/" target="_blank">Medium <span>→</span></a>
-        <a href="https://wa.me/972543124112" target="_blank">WhatsApp <span>→</span></a>
-        <a href="https://www.instagram.com/ursulita04/" target="_blank">Instagram <span>→</span></a>
-        <a href="cv/">Download CV <span>→</span></a>
-      </div>
+      <ul>
+        <li><a href="mailto:nati04@gmail.com">Email <span>&nearr;</span></a></li>
+        <li><a href="https://www.linkedin.com/in/natiasher/" target="_blank" rel="noopener">LinkedIn <span>&nearr;</span></a></li>
+        <li><a href="https://natiasher.medium.com/" target="_blank" rel="noopener">Medium <span>&nearr;</span></a></li>
+        <li><a href="https://wa.me/972543124112" target="_blank" rel="noopener">WhatsApp <span>&nearr;</span></a></li>
+        <li><a href="https://www.instagram.com/ursulita04/" target="_blank" rel="noopener">Instagram <span>&nearr;</span></a></li>
+        <li><a href="https://github.com/natita04" target="_blank" rel="noopener">GitHub <span>&nearr;</span></a></li>
+      </ul>
     </div>
   </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span class="foot-brand"><img src="favicon.svg" alt="" width="28" height="28">© 2026 Nati Asher</span>
-    <span>You made it all the way here? I&rsquo;m honored.</span>
-  </div>
-</footer>
-
-<!-- Alternate footer: an option to consider. Delete this block if not used. -->
-<footer class="foot-alt">
-  <div class="wrap">
-    <p>&copy; 2026 Nati Asher &middot; Made with <span class="heart" aria-label="love">&hearts;</span> in Tel Aviv &middot; Last updated Dec 14, 2026</p>
-    <ul>
-      <li><a class="dl" href="cv/">Resume <span>&darr;</span></a></li>
-      <li><a href="https://www.linkedin.com/in/natiasher/" target="_blank" rel="noopener">LinkedIn <span>&nearr;</span></a></li>
-      <li><a href="https://natiasher.medium.com/" target="_blank" rel="noopener">Medium <span>&nearr;</span></a></li>
-      <li><button type="button" id="copyMail" title="Click to copy my email">Email <span id="copyMailArrow">&#10697;</span></button></li>
-    </ul>
-  </div>
+  <div class="foot-name" id="footName" aria-hidden="true"><canvas></canvas></div>
 </footer>
 <script>
+/* Big cursive name drawn as dots; dots scatter away from the cursor and spring back. */
 (function(){
-  var b=document.getElementById('copyMail'); if(!b) return;
-  var arrow=document.getElementById('copyMailArrow'), t;
-  b.addEventListener('click',function(){
-    var done=function(){ b.firstChild.nodeValue='Copied! '; arrow.textContent='\u2713'; clearTimeout(t); t=setTimeout(function(){ b.firstChild.nodeValue='Email '; arrow.textContent='\u29c9'; },1800); };
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText('nati04@gmail.com').then(done,function(){ location.href='mailto:nati04@gmail.com'; }); }
-    else location.href='mailto:nati04@gmail.com';
-  });
+  var box=document.getElementById('footName'); if(!box) return;
+  var cv=box.querySelector('canvas'), ctx=cv.getContext('2d');
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var dots=[], W=0, H=0, dpr=1, mouse={x:-999,y:-999}, raf=0, visible=false, ink='#1B1620', started=false;
+  function build(){
+    var w=box.clientWidth; if(!w) return;
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    var text='Nati Asher', family='"Cedarville Cursive", cursive';
+    var m=document.createElement('canvas').getContext('2d');
+    m.font='200px '+family; var tw=m.measureText(text).width;
+    var fs=200*(w*0.96)/tw;
+    m.font=fs+'px '+family;
+    var mm=m.measureText(text), asc=Math.ceil(mm.actualBoundingBoxAscent), desc=Math.ceil(Math.max(0,mm.actualBoundingBoxDescent));
+    var pad=6; H=asc+desc+pad*2; W=w;
+    var off=document.createElement('canvas'); off.width=W; off.height=H;
+    var o=off.getContext('2d'); o.font=m.font; o.fillStyle='#000'; o.textBaseline='alphabetic';
+    var x0=(W-mm.width)/2; o.fillText(text,x0,asc+pad);
+    var data=o.getImageData(0,0,W,H).data, step=Math.max(3,Math.round(W/260));
+    dots=[];
+    for(var y=0;y<H;y+=step){ for(var x=0;x<W;x+=step){
+      if(data[((y|0)*W+(x|0))*4+3]>110){
+        dots.push({hx:x,hy:y,x:reduce?x:x+(Math.random()-.5)*W*0.6,y:reduce?y:y-Math.random()*H*1.5,vx:0,vy:0,r:step*0.36});
+      }
+    }}
+    cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px';
+    box.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle=ink; ctx.beginPath();
+    for(var i=0;i<dots.length;i++){ var d=dots[i]; ctx.moveTo(d.x+d.r,d.y); ctx.arc(d.x,d.y,d.r,0,6.2832); }
+    ctx.fill();
+  }
+  function tick(){
+    var R=90, R2=R*R;
+    for(var i=0;i<dots.length;i++){
+      var d=dots[i], dx=d.x-mouse.x, dy=d.y-mouse.y, q=dx*dx+dy*dy;
+      if(q<R2){ var q1=Math.sqrt(q)||1, f=(1-q1/R)*6; d.vx+=dx/q1*f; d.vy+=dy/q1*f; }
+      d.vx+=(d.hx-d.x)*0.06; d.vy+=(d.hy-d.y)*0.06; d.vx*=0.82; d.vy*=0.82; d.x+=d.vx; d.y+=d.vy;
+    }
+    draw();
+    raf=visible?requestAnimationFrame(tick):0;
+  }
+  function run(){ if(!reduce && !raf && visible) raf=requestAnimationFrame(tick); }
+  box.addEventListener('pointermove',function(e){ var r=cv.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
+  box.addEventListener('pointerleave',function(){ mouse.x=mouse.y=-999; });
+  new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible){ run(); } },{threshold:0.05}).observe(box);
+  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ build(); run(); },150); });
+  var go=function(){ build(); run(); };
+  if(document.fonts&&document.fonts.load){ document.fonts.load('100px "Cedarville Cursive"').then(go,go); } else go();
 })();
 </script>
 
+<script>
+/* Custom cursor: ring that trails the pointer + dot at its exact position */
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var c=document.createElement('div'); c.className='fcur'; c.innerHTML='<i class="ring"></i><i class="pt"></i>'; document.body.appendChild(c);
+  document.documentElement.classList.add('has-fcur');
+  var ring=c.querySelector('.ring'), pt=c.querySelector('.pt'), x=0,y=0,rx=0,ry=0,raf=0;
+  function loop(){ rx+=(x-rx)*0.18; ry+=(y-ry)*0.18; ring.style.left=rx+'px'; ring.style.top=ry+'px'; pt.style.left=x+'px'; pt.style.top=y+'px'; raf=requestAnimationFrame(loop); }
+  document.addEventListener('pointermove',function(e){ x=e.clientX; y=e.clientY; if(!raf){ rx=x; ry=y; loop(); } c.classList.add('on'); c.classList.toggle('hov',!!(e.target.closest&&e.target.closest('a,button'))); });
+  document.documentElement.addEventListener('pointerleave',function(){ c.classList.remove('on'); cancelAnimationFrame(raf); raf=0; });
+})();
+</script>
 </body>
 </html>
