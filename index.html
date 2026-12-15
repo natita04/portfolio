@@ -62,10 +62,12 @@
   .brand{ display:flex; align-items:center; text-decoration:none; color:var(--ink); }
   .brand-mark{ font-family:'Cedarville Cursive', cursive; font-size:36px; line-height:1; display:inline-block; padding:6px 6px 0 2px; white-space:nowrap; transition:color .2s, transform .2s; }
   .brand:hover{ color:var(--pink); }
-  .brand:hover .brand-mark{ transform:rotate(-3deg); }
+  .brand-mark span{ display:inline-block; }
+  @keyframes brand-boom{ 0%{ transform:none; } 35%{ transform:translate(var(--dx),var(--dy)) rotate(var(--r)); } 100%{ transform:none; } }
+  @media (prefers-reduced-motion:no-preference){ .brand:hover .brand-mark span{ animation:brand-boom .8s cubic-bezier(.34,1.3,.5,1); } }
   nav ul{list-style:none; display:flex; gap:30px;}
   nav a{
-    font-size:18px; text-decoration:none; color:var(--ink-soft);
+    font-family:'Sora',sans-serif; font-size:15px; text-decoration:none; color:var(--ink-soft);
     font-weight:500; letter-spacing:0.01em; transition:color .15s;
   }
   nav a:hover{color:var(--accent-deep);}
@@ -126,7 +128,7 @@
   [hidden]{ display:none !important; }
   #background, #work{ --accent:var(--orange); --accent-deep:var(--orange-deep); --accent-tint:var(--orange-tint); }
   #pillars, #writing{ --accent:var(--lilac-deep); --accent-deep:var(--lilac-deep); --accent-tint:var(--lilac); }
-  .personal{ --accent:var(--red); --accent-deep:var(--red-deep); --accent-tint:var(--red-tint); }
+  .personal{ --accent:var(--pink); --accent-deep:var(--pink-deep); --accent-tint:var(--pink-tint); }
   #work .log-row .arrow{ color:var(--accent-deep); }
 
   /* BACKGROUND BAND */
@@ -144,7 +146,7 @@
   }
   #background .wrap{ z-index:1; }
   #background .kicker{ color:var(--orange); }
-  #background h2 em{ font-style:normal; color:var(--orange); }
+  #background h2 em{ font-style:normal; color:inherit; }
   #background .section-head p{ color:#B9AFBD; }
   #background .milestone::before{ background:var(--ink); border-color:var(--orange); }
   #background .thread{ background:linear-gradient(to bottom, transparent, rgba(255,255,255,0.15) 40px, rgba(255,255,255,0.15) calc(100% - 40px), transparent); }
@@ -185,8 +187,10 @@
   .pillar{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:28px; transition:transform .15s, box-shadow .15s, border-color .15s; }
   .pillar:hover, .case:hover{ border-color:var(--ink); transform:translate(-3px,-3px); box-shadow:6px 6px 0 var(--ink); }
   .pillar .num{ font-family:'Sora', sans-serif; font-size:44px; line-height:1; color:transparent; -webkit-text-stroke:1.5px var(--accent); font-weight:800; margin-bottom:16px; display:block; }
+  .pillar-wide{ grid-column:1 / -1; }
+  .pillar-wide p{ max-width:760px; }
   .pillar h3{ font-family:'Sora', sans-serif; font-size:19px; margin-bottom:10px; }
-  .pillar p{ color:var(--ink-soft); font-size:14.5px; }
+  .pillar p{ color:var(--ink-soft); font-size:14px; }
 
   /* CASE STUDIES / MILESTONES */
   .milestones{ display:flex; flex-direction:column; gap:20px; }
@@ -219,8 +223,8 @@
   .earlier-thumb{ aspect-ratio:4/3; border-radius:12px; background:#F1ECEC; overflow:hidden; padding:14px 14px 0; transition:background .2s; }
   .earlier-thumb img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top; border-radius:4px 4px 0 0; box-shadow:0 2px 10px rgba(27,22,32,.12); }
   .earlier-card:hover .earlier-thumb{ background:var(--accent-tint); }
-  .earlier-card h4{ font-family:'Sora',sans-serif; font-size:18px; font-weight:600; margin:10px 0 2px; }
-  .earlier-year{ font-size:13.5px; color:var(--ink-soft); margin-bottom:10px; }
+  .earlier-card h4{ font-family:'Sora',sans-serif; font-size:19px; font-weight:700; margin:10px 0 2px; }
+  .earlier-year{ font-size:13px; color:var(--ink-soft); margin-bottom:10px; }
   .earlier-card .case-tag{ align-self:flex-start; margin-top:16px; }
   .earlier-card .view{ margin-top:auto; font-size:14px; font-weight:500; }
   .earlier-card:hover .view{ color:var(--accent-deep); }
@@ -268,8 +272,8 @@
     display:flex; align-items:center; justify-content:center; font-size:20px; padding-left:4px;
   }
   .podcast-kicker{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:#C9B6DB; text-transform:uppercase; letter-spacing:0.05em; }
-  .podcast h3{ font-family:'Sora', sans-serif; font-size:24px; margin:2px 0 6px; }
-  .podcast h3 [lang="he"]{ font-family:'Rubik', sans-serif; font-weight:700; font-size:26px; }
+  .podcast h3{ font-family:'Sora', sans-serif; font-size:28px; margin:2px 0 6px; }
+  .podcast h3 [lang="he"]{ font-family:'Rubik', sans-serif; font-weight:700; font-size:30px; }
   .podcast p{ font-size:14px; color:#B9AFBD; max-width:560px; }
   .podcast .go{ font-size:13px; font-weight:600; color:#fff; white-space:nowrap; }
 
@@ -277,7 +281,7 @@
   .personal{
     color:#fff; position:relative; overflow:hidden; padding:120px 0;
     background:
-      linear-gradient(90deg, var(--wine) 0%, rgba(74,26,30,0.88) 42%, rgba(74,26,30,0.45) 100%),
+      linear-gradient(rgba(143,19,80,0.68), rgba(143,19,80,0.68)),
       url("images/kids.jpg") 70% 45% / cover no-repeat;
   }
   .personal::after{
@@ -287,8 +291,8 @@
   }
   .personal .wrap{ z-index:1; width:100%; }
   .personal .wrap{ padding-left:88px; }
-  .personal h2{ font-family:'Sora', sans-serif; font-size:26px; line-height:1.4; max-width:760px; }
-  .personal .kicker{ color:#F6B8B2; font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; display:block; }
+  .personal h2{ font-family:'Sora', sans-serif; font-size:28px; line-height:1.4; max-width:760px; }
+  .personal .kicker{ color:#F9B7D3; font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; display:block; }
 
   /* CONTACT */
   .contact-grid{ display:grid; grid-template-columns:1.2fr 1fr; gap:56px; padding-left:56px; }
@@ -296,12 +300,12 @@
   .contact-links a{
     display:flex; justify-content:space-between; align-items:center;
     padding:17px 0; border-bottom:1px solid var(--line); text-decoration:none;
-    font-family:'Sora', sans-serif; font-size:18px; font-weight:600;
+    font-family:'Sora', sans-serif; font-size:19px; font-weight:600;
     transition:padding-left .15s, color .15s;
   }
   .contact-links a:hover{ padding-left:8px; color:var(--accent-deep); }
   .contact-direct{ display:flex; flex-direction:column; gap:6px; margin-top:24px; }
-  .contact-direct a{ font-size:16px; color:var(--ink-soft); text-decoration:none; transition:color .15s; }
+  .contact-direct a{ font-size:15px; color:var(--ink-soft); text-decoration:none; transition:color .15s; }
   .contact-direct a:hover{ color:var(--accent-deep); }
   .contact-links a span{ font-size:13px; color:var(--accent); font-weight:400; }
 
@@ -348,10 +352,13 @@
     .portrait{ transform:rotate(3deg); max-width:320px; }
     .pillars{ grid-template-columns:1fr; }
     .contact-grid{ grid-template-columns:1fr; }
-    .case, .case-earlier summary{ grid-template-columns:1fr; }
+    .case{ grid-template-columns:1fr; }
+    .case > .case-tag{ justify-self:start; }
     .podcast{ grid-template-columns:1fr; }
-    .personal{ background:linear-gradient(rgba(74,26,30,0.82), rgba(74,26,30,0.82)), url("images/kids.jpg") 60% 45% / cover no-repeat; padding:100px 0; }
-    nav ul{ gap:16px; }
+    .personal{ background:linear-gradient(rgba(143,19,80,0.8), rgba(143,19,80,0.8)), url("images/kids.jpg") 60% 45% / cover no-repeat; padding:100px 0; }
+    nav ul{ gap:12px; }
+    nav a{ font-size:13px; white-space:nowrap; }
+    .brand-mark{ font-size:26px; }
     h1{ font-size:38px; }
     .section-head h2{ font-size:28px; }
     #background::after{ font-size:220px; bottom:-50px; }
@@ -363,11 +370,13 @@
 <header>
   <div class="nav-inner">
     <a class="brand" href="#top" aria-label="Nati Asher, back to top">
-      <span class="brand-mark" aria-hidden="true">Nati Asher</span>
+      <span class="brand-mark" aria-hidden="true"><span style="--dx:-10px;--dy:-7px;--r:-16deg">N</span><span style="--dx:-5px;--dy:9px;--r:12deg">a</span><span style="--dx:3px;--dy:-10px;--r:-10deg">t</span><span style="--dx:8px;--dy:6px;--r:18deg">i</span> <span style="--dx:-7px;--dy:8px;--r:-14deg">A</span><span style="--dx:-2px;--dy:-10px;--r:11deg">s</span><span style="--dx:6px;--dy:10px;--r:-12deg">h</span><span style="--dx:10px;--dy:-6px;--r:16deg">e</span><span style="--dx:13px;--dy:7px;--r:-18deg">r</span></span>
     </a>
     <nav>
       <ul>
         <li><a href="ai-lab/">AI Lab</a></li>
+        <li><a href="cv/">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -379,9 +388,9 @@
       <div>
         <h1>Design leadership that turns <em>complexity</em> into a roadmap teams can actually run on.</h1>
         <p class="hero-sub hero-sub-lead">I&rsquo;m Nati, Senior Director of Product Design at Salesforce.</p>
-        <p class="hero-sub">I build and grow design teams, shape product strategy, and help organizations turn complex challenges into meaningful experiences. My work spans enterprise products, AI-powered workflows, and the people who bring them to life.</p>
+        <p class="hero-sub">I build and grow design teams, shape product strategy, and help organizations turn complex challenges into meaningful experiences. My work spans enterprise products, AI-powered workflows, and the people who bring them to life. I lead with conviction, clarity, and care.</p>
         <div class="hero-cta">
-          <a class="btn btn-ghost" href="cv/">Check out CV</a>
+          <a class="btn btn-ghost" href="cv/">View Resume</a>
         </div>
       </div>
       <figure class="portrait" style="margin-left:auto;margin-right:auto">
@@ -426,13 +435,6 @@
           <div>
             <h3>From opportunity to product investment</h3>
             <p>The Scheduling Console journey, from identifying the opportunity and advocating for it to guiding design through delivery.</p>
-          </div>
-          <span class="case-tag case-tag-soon">Coming soon</span>
-        </div>
-        <div class="case milestone">
-          <div>
-            <h3>Building a design team that scales</h3>
-            <p>How I grew the Israel Field Service design team from two to seven, developed capabilities, and increased its organizational influence.</p>
           </div>
           <span class="case-tag case-tag-soon">Coming soon</span>
         </div>
@@ -533,28 +535,33 @@
   <div class="wrap">
     <div class="thread"></div>
     <div class="section-head milestone">
-      <span class="kicker">How I lead</span>
+      <span class="kicker">How I work</span>
       <h2>My leadership style</h2>
     </div>
     <div class="content-col">
       <div class="pillars">
-        <div class="pillar">
+        <div class="pillar pillar-wide">
           <span class="num">01</span>
+          <h3>Coherence, not just competence</h3>
+          <p>Competence gets the work done. Coherence makes sure it adds up: that our decisions line up with our values, even when that&rsquo;s inconvenient. Systems intuition is my superpower here. I see how strategy, product, people, and craft connect, so I can spot where they pull against each other and bring them back into line.</p>
+        </div>
+        <div class="pillar">
+          <span class="num">02</span>
           <h3>Impact customers feel</h3>
           <p>Design that ships and changes how people work every day. My team's latest release met platform standards, solved requests customers had waited years for, and laid the ground for AI-first workflows.</p>
         </div>
         <div class="pillar">
-          <span class="num">02</span>
+          <span class="num">03</span>
           <h3>I step in when it counts</h3>
           <p>My role is strategy and leadership, but when a project is urgent and pivotal, I own it. I recently spent six months as lead designer on a major transformation and set the direction the team now builds on.</p>
         </div>
         <div class="pillar">
-          <span class="num">03</span>
+          <span class="num">04</span>
           <h3>Growing people through ownership</h3>
           <p>I give designers big, visible problems before they feel ready. Then I protect their focus so they can do the best work of their careers.</p>
         </div>
         <div class="pillar">
-          <span class="num">04</span>
+          <span class="num">05</span>
           <h3>AI as a working tool</h3>
           <p>I prototype with AI to put working experiences in front of stakeholders sooner, so decisions happen faster. I also bring my team along as we adopt new tools and workflows.</p>
         </div>
@@ -601,20 +608,8 @@
           <span class="log-title">What I&rsquo;d want designers to know before sending me their portfolio</span>
           <span class="log-end"><span class="log-src"><span class="log-link">LinkedIn <span class="arrow">&nearr;</span></span></span></span>
         </a>
-        <a class="log-row" href="https://www.linkedin.com/posts/natiasher_i-may-be-a-little-obsessed-about-ai-these-activity-7450815430237134848-axto" target="_blank">
-          <span class="log-title">Why AI landed at the right stage of my career</span>
-          <span class="log-end"><span class="log-src"><span class="log-link">LinkedIn <span class="arrow">&nearr;</span></span></span></span>
-        </a>
-        <a class="log-row" href="https://www.linkedin.com/posts/natiasher_no-big-insight-here-today-just-actually-activity-7458928651686998016-K1Gq" target="_blank">
-          <span class="log-title">Grateful for the times we are living in</span>
-          <span class="log-end"><span class="log-src"><span class="log-link">LinkedIn <span class="arrow">&nearr;</span></span></span></span>
-        </a>
         <a class="log-row" href="https://www.linkedin.com/posts/natiasher_back-in-2012-i-was-a-young-designer-looking-share-7172667632041508864-v1NX" target="_blank">
           <span class="log-title">The interview where I stood up and left, and why I&rsquo;m proud of it</span>
-          <span class="log-end"><span class="log-src"><span class="log-link">LinkedIn <span class="arrow">&nearr;</span></span></span></span>
-        </a>
-        <a class="log-row" href="https://www.linkedin.com/posts/natiasher_ive-been-loving-claude-and-the-claude-tips-share-7446639836142190592-jl_j" target="_blank">
-          <span class="log-title">Tip carousels, AI slop, and the cognitive debt of leaning on AI</span>
           <span class="log-end"><span class="log-src"><span class="log-link">LinkedIn <span class="arrow">&nearr;</span></span></span></span>
         </a>
       </div>
@@ -635,7 +630,6 @@
 <section class="personal">
   <div class="wrap">
     <div>
-      <span class="kicker">Off the clock</span>
       <h2>Outside of leading design at Salesforce, I'm raising three curious kids and keeping a small garden alive one strawberry at a time.</h2>
     </div>
   </div>
@@ -647,7 +641,7 @@
     <div class="foot-row">
       <div class="milestone">
         <span class="kicker" style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--pink-deep); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:10px;">Let's talk</span>
-        <h2 style="font-family:'Sora',sans-serif; font-size:28px; line-height:1.3; max-width:560px; color:var(--ink);">Open to conversations about design leadership, scaling design orgs, or your next hire.</h2>
+        <h2 style="font-family:'Sora',sans-serif; font-size:28px; line-height:1.3; max-width:760px; color:var(--ink);">Open to conversations about design leadership, scaling design orgs, or your next hire.</h2>
       </div>
       <ul>
         <li><a href="mailto:nati04@gmail.com">Email <span>&nearr;</span></a></li>

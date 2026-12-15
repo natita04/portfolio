@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Cedarville+Cursive&display=swap" rel="stylesheet">
 <style>
-  :root{ --bg:#F7F3F2; --surface:#fff; --ink:#1B1620; --ink-soft:#665F6C; --line:#E6DCDF; --pink:#C21B6B; --pink-deep:#8F1350; }
+  :root{ --bg:#F7F3F2; --surface:#fff; --ink:#1B1620; --ink-soft:#665F6C; --line:#E6DCDF; --pink:#C21B6B; --pink-deep:#8F1350; --pink-tint:#FBE7F0; }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{ background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
@@ -23,15 +23,18 @@
   .brand{ display:flex; align-items:center; text-decoration:none; color:var(--ink); }
   .brand-mark{ font-family:'Cedarville Cursive',cursive; font-size:36px; line-height:1; display:inline-block; padding:6px 6px 0 2px; white-space:nowrap; transition:color .2s, transform .2s; }
   .brand:hover{ color:var(--pink); }
-  .brand:hover .brand-mark{ transform:rotate(-3deg); }
+  .brand-mark span{ display:inline-block; }
+  @keyframes brand-boom{ 0%{ transform:none; } 35%{ transform:translate(var(--dx),var(--dy)) rotate(var(--r)); } 100%{ transform:none; } }
+  @media (prefers-reduced-motion:no-preference){ .brand:hover .brand-mark span{ animation:brand-boom .8s cubic-bezier(.34,1.3,.5,1); } }
   nav ul{ list-style:none; display:flex; gap:30px; }
-  nav a{ font-size:18px; text-decoration:none; color:var(--ink-soft); font-weight:500; letter-spacing:.01em; transition:color .15s; }
+  nav a{ font-family:'Sora',sans-serif; font-size:15px; text-decoration:none; color:var(--ink-soft); font-weight:500; letter-spacing:.01em; transition:color .15s; }
   nav a:hover, nav a[aria-current]{ color:var(--pink-deep); }
   nav a[aria-current]{ color:var(--ink); }
 
   .intro{ padding:100px 0 70px; border-bottom:1px solid var(--line); }
   .kicker{ font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); display:block; margin-bottom:14px; }
   h1{ font-family:'Sora',sans-serif; font-weight:700; font-size:60px; line-height:1.04; letter-spacing:-0.035em; margin-bottom:24px; }
+  h1 em{ font-style:normal; color:var(--pink); background:linear-gradient(transparent 72%, var(--pink-tint) 72%); }
   .lede{ font-size:18px; color:var(--ink-soft); max-width:530px; }
 
   .proj{ display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center; padding:72px 0; }
@@ -43,13 +46,14 @@
   .bar i{ width:11px; height:11px; border-radius:50%; background:#E0443A; }
   .bar i:nth-child(2){ background:#F5B93B; }
   .bar i:nth-child(3){ background:#3DBE5A; }
-  .url{ margin-left:10px; font-size:12.5px; color:var(--ink-soft); background:#fff; border-radius:8px; padding:3px 12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:70%; }
+  .url{ margin-left:10px; font-size:12px; color:var(--ink-soft); background:#fff; border-radius:8px; padding:3px 12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:70%; }
+  .shot{ overflow:hidden; position:relative; }
   .frame img{ display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; transform:scale(1.12) translate(var(--ix,0%),var(--iy,0%)); transition:transform .25s ease-out; }
   .frame.live img{ transition:transform .08s linear; }
   .info{ transition:transform .3s ease-out; transform:translate(var(--nx,0px),var(--ny,0px)); }
   .eyebrow{ font-size:14px; color:var(--ink-soft); margin-bottom:6px; }
-  .info h2{ font-family:'Sora',sans-serif; font-size:38px; line-height:1.1; letter-spacing:-.03em; margin-bottom:16px; }
-  .desc{ font-size:16px; color:var(--ink-soft); margin-bottom:26px; }
+  .info h2{ font-family:'Sora',sans-serif; font-size:36px; line-height:1.15; letter-spacing:-0.025em; margin-bottom:16px; }
+  .desc{ font-size:15px; color:var(--ink-soft); margin-bottom:26px; }
   .btn{ font-family:'Inter',sans-serif; font-size:14px; font-weight:600; padding:13px 22px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .12s, background .15s, color .15s, box-shadow .12s; }
   .btn-dark{ border:1.5px solid var(--ink); color:var(--ink); box-shadow:4px 4px 0 var(--ink); }
   .btn-dark:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
@@ -88,10 +92,13 @@
   @media (hover:hover) and (pointer:fine){ html.has-fcur, html.has-fcur *{ cursor:none !important; } }
 
   @media (max-width:860px){
+    nav ul{ gap:12px; }
+    nav a{ font-size:13px; white-space:nowrap; }
+    .brand-mark{ font-size:26px; }
     h1{ font-size:38px; }
     .proj{ grid-template-columns:1fr; gap:28px; padding:48px 0; }
     .proj.flip .frame{ order:0; }
-    .info h2{ font-size:30px; }
+    .info h2{ font-size:28px; }
   }
 </style>
 </head>
@@ -99,23 +106,25 @@
 <div class="grid-bg" aria-hidden="true"></div>
 <header>
   <div class="nav-inner">
-    <a class="brand" href="../" aria-label="Nati Asher, home"><span class="brand-mark" aria-hidden="true">Nati Asher</span></a>
+    <a class="brand" href="../" aria-label="Nati Asher, home"><span class="brand-mark" aria-hidden="true"><span style="--dx:-10px;--dy:-7px;--r:-16deg">N</span><span style="--dx:-5px;--dy:9px;--r:12deg">a</span><span style="--dx:3px;--dy:-10px;--r:-10deg">t</span><span style="--dx:8px;--dy:6px;--r:18deg">i</span> <span style="--dx:-7px;--dy:8px;--r:-14deg">A</span><span style="--dx:-2px;--dy:-10px;--r:11deg">s</span><span style="--dx:6px;--dy:10px;--r:-12deg">h</span><span style="--dx:10px;--dy:-6px;--r:16deg">e</span><span style="--dx:13px;--dy:7px;--r:-18deg">r</span></span></a>
     <nav><ul>
       <li><a href="./" aria-current="page">AI Lab</a></li>
+      <li><a href="../cv/">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul></nav>
   </div>
 </header>
 
 <main>
   <section class="intro"><div class="wrap">
-    <h1>Products I&rsquo;ve built</h1>
+    <h1>Products <em>I&rsquo;ve built</em></h1>
     <p class="lede">Building things on my own time keeps my design skills sharp beyond my day-to-day work, from idea to shipped product. You can try all of them.</p>
   </div></section>
   <div class="wrap">
     <article class="proj">
       <a class="frame" href="https://getkiddoz.app" target="_blank" rel="noopener" aria-label="Open Kiddoz">
         <div class="bar"><i></i><i></i><i></i><span class="url">getkiddoz.app</span></div>
-        <img src="img/kiddoz.png" alt="Screenshot of Kiddoz" loading="lazy">
+        <div class="shot"><img src="img/kiddoz.png" alt="Screenshot of Kiddoz" loading="lazy"></div>
       </a>
       <div class="info">
         <p class="eyebrow">Now in beta</p>
@@ -127,7 +136,7 @@
     <article class="proj flip">
       <a class="frame" href="https://money-audit-delta.vercel.app/sample" target="_blank" rel="noopener" aria-label="Open Money Audit">
         <div class="bar"><i></i><i></i><i></i><span class="url">money-audit-delta.vercel.app</span></div>
-        <img src="img/money.png" alt="Screenshot of Money Audit" loading="lazy">
+        <div class="shot"><img src="img/money.png" alt="Screenshot of Money Audit" loading="lazy"></div>
       </a>
       <div class="info">
         <p class="eyebrow">Side project</p>
@@ -139,7 +148,7 @@
     <article class="proj">
       <a class="frame" href="https://health-tracker-one-weld.vercel.app/" target="_blank" rel="noopener" aria-label="Open Tend">
         <div class="bar"><i></i><i></i><i></i><span class="url">health-tracker-one-weld.vercel.app</span></div>
-        <img src="img/health.png" alt="Screenshot of Tend" loading="lazy">
+        <div class="shot"><img src="img/health.png" alt="Screenshot of Tend" loading="lazy"></div>
       </a>
       <div class="info">
         <p class="eyebrow">Side project</p>
@@ -151,7 +160,7 @@
     <article class="proj flip">
       <a class="frame" href="https://hof-ashkelon-01.vercel.app/" target="_blank" rel="noopener" aria-label="Open Hof Ashkelon">
         <div class="bar"><i></i><i></i><i></i><span class="url">hof-ashkelon-01.vercel.app</span></div>
-        <img src="img/hof.png" alt="Screenshot of Hof Ashkelon" loading="lazy">
+        <div class="shot"><img src="img/hof.png" alt="Screenshot of Hof Ashkelon" loading="lazy"></div>
       </a>
       <div class="info">
         <p class="eyebrow">Volunteering project</p>
@@ -163,7 +172,7 @@
     <article class="proj">
       <a class="frame" href="https://workout-timer-self-theta.vercel.app/" target="_blank" rel="noopener" aria-label="Open Workouts">
         <div class="bar"><i></i><i></i><i></i><span class="url">workout-timer-self-theta.vercel.app</span></div>
-        <img src="img/timer.png" alt="Screenshot of Workouts" loading="lazy">
+        <div class="shot"><img src="img/timer.png" alt="Screenshot of Workouts" loading="lazy"></div>
       </a>
       <div class="info">
         <p class="eyebrow">Side project</p>
@@ -181,7 +190,7 @@
     <div class="foot-row">
       <div class="milestone">
         <span class="kicker" style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--pink-deep); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:10px;">Let's talk</span>
-        <h2 style="font-family:'Sora',sans-serif; font-size:28px; line-height:1.3; max-width:560px; color:var(--ink);">Open to conversations about design leadership, scaling design orgs, or your next hire.</h2>
+        <h2 style="font-family:'Sora',sans-serif; font-size:28px; line-height:1.3; max-width:760px; color:var(--ink);">Open to conversations about design leadership, scaling design orgs, or your next hire.</h2>
       </div>
       <ul>
         <li><a href="mailto:nati04@gmail.com">Email <span>&nearr;</span></a></li>
