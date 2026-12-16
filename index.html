@@ -110,6 +110,9 @@
 
   .portrait{ width:100%; max-width:380px; margin:0 auto; transform:translateY(-30px) rotate(3deg); background:var(--surface); padding:14px 14px 0; border:1px solid var(--line); border-radius:6px; box-shadow:0 18px 40px rgba(27,22,32,.14), 0 2px 6px rgba(27,22,32,.08); }
   .portrait img{ display:block; width:100%; aspect-ratio:1/1.05; object-fit:cover; object-position:center 20%; border-radius:2px; }
+  .portrait-photo{ position:relative; overflow:hidden; border-radius:2px; }
+  .portrait img.wink{ position:absolute; inset:0; height:100%; opacity:0; transition:opacity .2s ease; }
+  .portrait:hover img.wink{ opacity:1; }
   .portrait figcaption{ padding:18px 0 20px; text-align:center; font-family:'Sora',sans-serif; font-weight:600; font-size:15px; color:var(--ink); }
 
   section{ padding:84px 0; }
@@ -394,7 +397,10 @@
         </div>
       </div>
       <figure class="portrait" style="margin-left:auto;margin-right:auto">
-        <img src="images/nati-2.webp" alt="Nati Asher">
+        <div class="portrait-photo">
+          <img src="images/nati-3.webp" alt="Nati Asher">
+          <img class="wink" src="images/nati-3-wink.webp" alt="" aria-hidden="true">
+        </div>
         <figcaption>Shalom from Tel Aviv &#127470;&#127473;</figcaption>
       </figure>
     </div>
