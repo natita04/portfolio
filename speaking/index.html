@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Public speaking — Nati Asher</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Cedarville+Cursive&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#F7F3F2; --surface:#fff; --ink:#1B1620; --ink-soft:#665F6C; --line:#E6DCDF; --pink:#C21B6B; --pink-deep:#8F1350; --pink-tint:#FBE7F0; --lilac:#EEE8F3; --lilac-deep:#7E5C9A; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  ::selection{background:var(--pink); color:#fff;}
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+  header{ position:sticky; top:0; z-index:50; background:rgba(247,243,242,0.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:18px 32px; max-width:1080px; margin:0 auto; }
+  .brand{ display:flex; align-items:center; text-decoration:none; color:var(--ink); }
+  .brand-mark{ font-family:'Cedarville Cursive',cursive; font-size:36px; line-height:1; display:inline-block; padding:6px 6px 0 2px; white-space:nowrap; transition:color .2s, transform .2s; }
+  .brand:hover{ color:var(--pink); }
+  .brand-mark span{ display:inline-block; }
+  @keyframes brand-boom{ 0%{ transform:none; } 35%{ transform:translate(var(--dx),var(--dy)) rotate(var(--r)); } 100%{ transform:none; } }
+  @media (prefers-reduced-motion:no-preference){ .brand:hover .brand-mark span{ animation:brand-boom .8s cubic-bezier(.34,1.3,.5,1); } }
+  nav ul{ list-style:none; display:flex; gap:30px; }
+  nav a{ font-family:'Sora',sans-serif; font-size:15px; text-decoration:none; color:var(--ink-soft); font-weight:500; letter-spacing:.01em; transition:color .15s; }
+  nav a:hover, nav a[aria-current]{ color:var(--pink-deep); }
+  nav a[aria-current]{ color:var(--ink); }
+
+  .intro{ padding:100px 0 0; }
+  .kicker{ font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); display:block; margin-bottom:14px; }
+  h1{ font-family:'Sora',sans-serif; font-weight:700; font-size:60px; line-height:1.04; letter-spacing:-0.035em; margin-bottom:24px; }
+  h1 em{ font-style:normal; color:var(--pink); background:linear-gradient(transparent 72%, var(--pink-tint) 72%); }
+  .lede{ font-size:18px; color:var(--ink-soft); max-width:530px; }
+
+  .proj{ display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center; padding:72px 0; }
+  .proj.flip .frame{ order:2; }
+  .frame{ display:block; border-radius:16px; overflow:hidden; background:var(--surface); border:1px solid var(--line); box-shadow:0 18px 40px rgba(27,22,32,.10); text-decoration:none; transition:box-shadow .25s; }
+  .frame:hover{ box-shadow:0 28px 56px rgba(27,22,32,.16); }
+  .bar{ display:flex; align-items:center; gap:7px; padding:12px 14px; background:#EFEAEA; }
+  .bar i{ width:11px; height:11px; border-radius:50%; background:#E0443A; }
+  .bar i:nth-child(2){ background:#F5B93B; }
+  .bar i:nth-child(3){ background:#3DBE5A; }
+  .url{ margin-left:10px; font-size:12px; color:var(--ink-soft); background:#fff; border-radius:8px; padding:3px 12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:70%; }
+  .shot{ overflow:hidden; position:relative; }
+  .frame img{ display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; transform:scale(1.12) translate(var(--ix,0%),var(--iy,0%)); transition:transform .25s ease-out; }
+  .frame.live img{ transition:transform .08s linear; }
+  .info{ transition:transform .3s ease-out; transform:translate(var(--nx,0px),var(--ny,0px)); }
+  .eyebrow{ font-size:14px; color:var(--ink-soft); margin-bottom:6px; }
+  .info h2{ font-family:'Sora',sans-serif; font-size:36px; line-height:1.15; letter-spacing:-0.025em; margin-bottom:16px; }
+  .desc{ font-size:15px; color:var(--ink-soft); margin-bottom:26px; }
+  .btn{ font-family:'Inter',sans-serif; font-size:14px; font-weight:600; padding:13px 22px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .12s, background .15s, color .15s, box-shadow .12s; }
+  .btn-dark{ border:1.5px solid var(--ink); color:var(--ink); box-shadow:4px 4px 0 var(--ink); }
+  .btn-dark:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
+  .btn-dark:hover{ background:var(--ink); color:#fff; }
+
+  .wrap{ position:relative; }
+  .thread{ position:absolute; left:0; top:0; bottom:0; width:1px; background:linear-gradient(to bottom, transparent, var(--line) 40px, var(--line) calc(100% - 40px), transparent); display:none; }
+  @media(min-width:960px){ .thread{display:block;} }
+  .milestone{ position:relative; }
+  .milestone::before{ content:""; position:absolute; left:-38px; top:6px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--pink); }
+  @keyframes beat{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.25); } }
+  .foot-alt{ background:var(--bg); position:relative; border-top:1px solid var(--line); padding:84px 0 0; overflow:hidden; font-size:15px; }
+  .foot-alt .wrap{ display:block; }
+  .foot-alt .foot-row{ display:flex; justify-content:space-between; align-items:flex-start; padding-left:56px; gap:12px 24px; flex-wrap:wrap; }
+  .foot-alt p{ margin:0; }
+  .foot-alt .heart{ display:inline-block; color:var(--pink); animation:beat 1.8s ease-in-out infinite; }
+  @keyframes beat{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.25); } }
+  .foot-alt ul{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 24px; padding-top:6px; }
+  .foot-alt a{ color:var(--ink); text-decoration:none; font-weight:500; border-bottom:1px solid transparent; transition:color .2s, border-color .2s; }
+  .foot-alt a:hover{ color:var(--pink); border-color:var(--pink); }
+  .foot-alt a span{ display:inline-block; margin-left:3px; transition:transform .2s; }
+  .foot-alt a:hover span{ transform:translate(2px,-2px); }
+  .foot-alt a.dl:hover span{ transform:translateY(2px); }
+  .foot-alt .milestone::before{ left:-94px; }
+  /* Custom cursor (ring + dot) for the whole page, fine-pointer devices only */
+  .foot-name{ position:relative; margin-top:56px; overflow:hidden; }
+  .foot-name canvas{ display:block; width:100%; }
+  @media(max-width:720px){ .milestone::before{ display:none; } .foot-alt .foot-row{ padding-left:0; } .foot-alt ul{ justify-content:flex-start; } }
+
+  .fcur{ position:fixed; left:0; top:0; pointer-events:none; z-index:1000; opacity:0; transition:opacity .2s; }
+  .fcur.on{ opacity:1; }
+  .fcur i{ position:absolute; display:block; border-radius:50%; transform:translate(-50%,-50%); transition:width .2s, height .2s, background .2s; }
+  .fcur .ring{ width:38px; height:38px; border:1.5px solid var(--ink); }
+  .fcur .pt{ width:6px; height:6px; background:var(--ink); }
+  .fcur.hov .ring{ width:56px; height:56px; background:rgba(27,22,32,.08); }
+  @media (hover:hover) and (pointer:fine){ html.has-fcur, html.has-fcur *{ cursor:none !important; } }
+
+  @media (max-width:860px){
+    nav ul{ gap:12px; }
+    nav a{ font-size:13px; white-space:nowrap; }
+    .brand-mark{ font-size:26px; }
+    h1{ font-size:38px; }
+    .proj{ grid-template-columns:1fr; gap:28px; padding:48px 0; }
+    .proj.flip .frame{ order:0; }
+    .info h2{ font-size:28px; }
+  }
+
+  .intro .lede{ max-width:680px; }
+  .photos{ display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:56px 0 84px; }
+  .photos figure{ border-radius:16px; overflow:hidden; border:1px solid var(--line); box-shadow:0 18px 40px rgba(27,22,32,.10); background:var(--surface); }
+  .photos figure:first-child img{ object-position:70% 50%; }
+  .photos figure:nth-child(2) img{ object-position:15% 50%; }
+  .photos img{ display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:3/2; }
+  section{ padding:84px 0; }
+  section.bordered{ border-bottom:1px solid var(--line); }
+  #pillars, #writing{ --accent:var(--lilac-deep); --accent-deep:var(--lilac-deep); --accent-tint:var(--lilac); }
+  .milestone::before{ border-color:var(--accent); }
+  .section-head{ margin-bottom:44px; padding-left:56px; }
+  .section-head .kicker{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent-deep); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:8px; }
+  .section-head h2{ font-family:'Sora', sans-serif; font-weight:700; font-size:36px; line-height:1.15; letter-spacing:-0.025em; max-width:780px; }
+  .content-col{ padding-left:56px; }
+  #pillars{ position:relative; overflow:hidden; background-color:var(--lilac); background-image:radial-gradient(rgba(56,42,60,0.18) 1.2px, transparent 1.4px); background-size:22px 22px; }
+  #pillars::before, #pillars::after{ content:""; position:absolute; border-radius:50%; pointer-events:none; border:2px solid rgba(56,42,60,0.3); }
+  #pillars::before{ width:420px; height:420px; right:-140px; top:-160px; }
+  #pillars::after{ width:260px; height:260px; right:-60px; top:-80px; border-style:dashed; }
+  #pillars .wrap{ z-index:1; }
+  #pillars .milestone::before{ background:var(--lilac); border-color:var(--lilac-deep); }
+  .pillars{ display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:auto auto auto auto 1fr; column-gap:24px; row-gap:0; }
+  .pillar{ display:grid; grid-row:span 5; grid-template-rows:subgrid; background:var(--surface); border:1px solid rgba(56,42,60,0.14); border-radius:14px; padding:28px; transition:transform .15s, box-shadow .15s, border-color .15s; }
+  .pillar:hover{ border-color:var(--ink); transform:translate(-3px,-3px); box-shadow:6px 6px 0 var(--ink); }
+  .pillar .num{ font-family:'Sora', sans-serif; font-size:44px; line-height:1; color:transparent; -webkit-text-stroke:1.5px var(--lilac-deep); font-weight:800; margin-bottom:16px; display:block; }
+  .pillar h3{ font-family:'Sora', sans-serif; font-size:19px; margin-bottom:10px; }
+  .pillar p{ color:var(--ink-soft); font-size:14px; margin-bottom:22px; }
+  .pillar .label{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--lilac-deep); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; }
+  .pillar ul{ list-style:none; }
+  .pillar li{ font-size:14px; padding:10px 0; border-top:1px solid var(--line); }
+  .log{ border-top:1px solid var(--line); }
+  .log-row{ display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:17px 0; border-bottom:1px solid var(--line); color:var(--ink); }
+  .log-title{ font-size:15px; font-weight:500; }
+  .log-src{ font-size:15px; font-weight:500; white-space:nowrap; flex-shrink:0; color:var(--ink-soft); }
+  .banner{ color:#fff; position:relative; overflow:hidden; padding:120px 0; background:linear-gradient(rgba(143,19,80,0.86), rgba(143,19,80,0.86)), url("img/workshop.jpg") 50% 22% / cover no-repeat; }
+  .banner::after{ content:""; position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(rgba(255,255,255,0.12) 1.2px, transparent 1.4px); background-size:22px 22px; -webkit-mask-image:linear-gradient(90deg, #000, transparent 60%); mask-image:linear-gradient(90deg, #000, transparent 60%); }
+  .banner .wrap{ z-index:1; padding-left:88px; }
+  .banner h2{ font-family:'Sora',sans-serif; font-size:28px; line-height:1.4; }
+  @media (max-width:860px){
+    .banner{ padding:80px 0; }
+    .banner .wrap{ padding-left:32px; }
+    .photos{ grid-template-columns:1fr; }
+    .pillars{ grid-template-columns:1fr; grid-template-rows:none; row-gap:20px; }
+    .pillar{ grid-row:auto; grid-template-rows:none; display:block; }
+    .section-head, .content-col{ padding-left:0; }
+    .section-head h2{ font-size:28px; }
+    .log-row{ flex-direction:column; gap:2px; }
+    .milestone::before{ display:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="../" aria-label="Nati Asher, home"><span class="brand-mark" aria-hidden="true"><span style="--dx:-10px;--dy:-7px;--r:-16deg">N</span><span style="--dx:-5px;--dy:9px;--r:12deg">a</span><span style="--dx:3px;--dy:-10px;--r:-10deg">t</span><span style="--dx:8px;--dy:6px;--r:18deg">i</span> <span style="--dx:-7px;--dy:8px;--r:-14deg">A</span><span style="--dx:-2px;--dy:-10px;--r:11deg">s</span><span style="--dx:6px;--dy:10px;--r:-12deg">h</span><span style="--dx:10px;--dy:-6px;--r:16deg">e</span><span style="--dx:13px;--dy:7px;--r:-18deg">r</span></span></a>
+    <nav><ul>
+      <li><a href="../ai-lab/">AI Lab</a></li>
+      <li><a href="./" aria-current="page">Public speaking</a></li>
+      <li><a href="../cv/">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro"><div class="wrap">
+    <h1>Let&rsquo;s talk about <em>what&rsquo;s changing.</em></h1>
+    <p class="lede">I speak about design leadership, AI, and the relationship between technology, human behavior and business. Drawing on my experience as both a designer and a leader, I explore the questions shaping our profession and challenge some of the assumptions we take for granted.</p>
+    <p class="lede" style="margin-top:14px; color:var(--ink); font-weight:500;">Available for conferences, panels and workshops in English, Hebrew and Spanish.</p>
+  </div></section>
+  <div class="wrap">
+    <div class="photos">
+      <figure><img src="img/onboarding.jpg" alt="Nati presenting a talk on onboarding" loading="lazy"></figure>
+      <figure><img src="img/webexpo.jpg" alt="Nati on stage at WebExpo" loading="lazy"></figure>
+    </div>
+  </div>
+  <section id="pillars">
+    <div class="wrap">
+      <div class="thread"></div>
+      <div class="section-head milestone">
+        <span class="kicker">Topics</span>
+        <h2>What I speak about</h2>
+      </div>
+      <div class="content-col">
+        <div class="pillars">
+        <div class="pillar">
+          <span class="num">01</span>
+          <h3>Design Leadership &amp; Product Strategy</h3>
+          <p>How design influences business decisions, how leaders navigate organizational complexity, and what it takes to build teams that thrive.</p>
+          <div><div class="label">Suggested talks</div><ul><li>Making Design Matter Inside a Large Organization</li><li>When Design Leadership Becomes Product Leadership</li></ul></div>
+        </div>
+        <div class="pillar">
+          <span class="num">02</span>
+          <h3>AI &amp; The Future of Design</h3>
+          <p>How AI is reshaping our profession, the value of human judgment, and the responsibilities that come with automation.</p>
+          <div><div class="label">Suggested talks</div><ul><li>When AI Makes Decisions, Who Owns the Consequences?</li><li>The Rising Value of Design Judgment</li></ul></div>
+        </div>
+        <div class="pillar">
+          <span class="num">03</span>
+          <h3>Human Behavior &amp; Technology</h3>
+          <p>How human behavior informs product decisions, how technology changes the way we work, and how design can respond to these changes.</p>
+          <div><div class="label">Suggested talks</div><ul><li>Behavioral Design Beyond the Interface</li><li>Are We Designing Products or Organizational Change?</li></ul></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bordered" id="writing">
+    <div class="wrap">
+      <div class="thread"></div>
+      <div class="section-head milestone">
+        <span class="kicker">Speaking</span>
+        <h2>Previously on stage</h2>
+      </div>
+      <div class="content-col">
+        <div class="log">
+          <div class="log-row"><span class="log-title">Strategies to Speak Business and Elevate UX</span><span class="log-src">WebExpo 2024</span></div>
+          <div class="log-row"><span class="log-title">Salesforce Design Best Practices</span><span class="log-src">CzechDreamin 2023</span></div>
+          <div class="log-row"><span class="log-title">Prioritizing Design in Corporate Environments</span><span class="log-src">UXI Live 2023</span></div>
+          <div class="log-row"><span class="log-title">Behavioral Design Principles</span><span class="log-src">Salesforce 2022</span></div>
+          <div class="log-row"><span class="log-title">Onboarding Techniques</span><span class="log-src">WE Forum 2020</span></div>
+          <div class="log-row"><span class="log-title">Onboarding 101</span><span class="log-src">HIT Workshop for Designers 2020</span></div>
+          <div class="log-row"><span class="log-title">The Secret Tool to Successful International Products</span><span class="log-src">Startup Designers 2020</span></div>
+          <div class="log-row"><span class="log-title">Citi Bank Case Study</span><span class="log-src">UXI Live 2018</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div class="wrap">
+      <h2>Interested in having me speak at your event?<br>I&rsquo;m happy to explore topics and tailor a talk to your audience.</h2>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-alt" id="contact">
+  <div class="wrap">
+    <div class="thread"></div>
+    <div class="foot-row">
+      <div class="milestone">
+        <span class="kicker" style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--pink-deep); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:10px;">Let's talk</span>
+        <h2 style="font-family:'Sora',sans-serif; font-size:28px; line-height:1.3; max-width:760px; color:var(--ink);">Open to conversations about design leadership, scaling design orgs, or your next hire.</h2>
+      </div>
+      <ul>
+        <li><a href="mailto:nati04@gmail.com">Email <span>&nearr;</span></a></li>
+        <li><a href="https://www.linkedin.com/in/natiasher/" target="_blank" rel="noopener">LinkedIn <span>&nearr;</span></a></li>
+        <li><a href="https://natiasher.medium.com/" target="_blank" rel="noopener">Medium <span>&nearr;</span></a></li>
+        <li><a href="https://wa.me/972543124112" target="_blank" rel="noopener">WhatsApp <span>&nearr;</span></a></li>
+        <li><a href="https://www.instagram.com/ursulita04/" target="_blank" rel="noopener">Instagram <span>&nearr;</span></a></li>
+        <li><a href="https://github.com/natita04" target="_blank" rel="noopener">GitHub <span>&nearr;</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-name" id="footName" aria-hidden="true"><canvas></canvas></div>
+</footer>
+<script>
+/* Big cursive name drawn as dots; dots scatter away from the cursor and spring back. */
+(function(){
+  var box=document.getElementById('footName'); if(!box) return;
+  var cv=box.querySelector('canvas'), ctx=cv.getContext('2d');
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var dots=[], W=0, H=0, dpr=1, mouse={x:-999,y:-999}, raf=0, visible=false, ink='#1B1620', started=false;
+  function build(){
+    var w=box.clientWidth; if(!w) return;
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    var text='Nati Asher', family='"Cedarville Cursive", cursive';
+    var m=document.createElement('canvas').getContext('2d');
+    m.font='200px '+family; var tw=m.measureText(text).width;
+    var fs=200*(w*0.96)/tw;
+    m.font=fs+'px '+family;
+    var mm=m.measureText(text), asc=Math.ceil(mm.actualBoundingBoxAscent), desc=Math.ceil(Math.max(0,mm.actualBoundingBoxDescent));
+    var pad=6; H=asc+desc+pad*2; W=w;
+    var off=document.createElement('canvas'); off.width=W; off.height=H;
+    var o=off.getContext('2d'); o.font=m.font; o.fillStyle='#000'; o.textBaseline='alphabetic';
+    var x0=(W-mm.width)/2; o.fillText(text,x0,asc+pad);
+    var data=o.getImageData(0,0,W,H).data, step=Math.max(3,Math.round(W/260));
+    dots=[];
+    for(var y=0;y<H;y+=step){ for(var x=0;x<W;x+=step){
+      if(data[((y|0)*W+(x|0))*4+3]>110){
+        dots.push({hx:x,hy:y,x:reduce?x:x+(Math.random()-.5)*W*0.6,y:reduce?y:y-Math.random()*H*1.5,vx:0,vy:0,r:step*0.36});
+      }
+    }}
+    cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px';
+    box.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle=ink; ctx.beginPath();
+    for(var i=0;i<dots.length;i++){ var d=dots[i]; ctx.moveTo(d.x+d.r,d.y); ctx.arc(d.x,d.y,d.r,0,6.2832); }
+    ctx.fill();
+  }
+  function tick(){
+    var R=90, R2=R*R;
+    for(var i=0;i<dots.length;i++){
+      var d=dots[i], dx=d.x-mouse.x, dy=d.y-mouse.y, q=dx*dx+dy*dy;
+      if(q<R2){ var q1=Math.sqrt(q)||1, f=(1-q1/R)*6; d.vx+=dx/q1*f; d.vy+=dy/q1*f; }
+      d.vx+=(d.hx-d.x)*0.06; d.vy+=(d.hy-d.y)*0.06; d.vx*=0.82; d.vy*=0.82; d.x+=d.vx; d.y+=d.vy;
+    }
+    draw();
+    raf=visible?requestAnimationFrame(tick):0;
+  }
+  function run(){ if(!reduce && !raf && visible) raf=requestAnimationFrame(tick); }
+  box.addEventListener('pointermove',function(e){ var r=cv.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
+  box.addEventListener('pointerleave',function(){ mouse.x=mouse.y=-999; });
+  new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible){ run(); } },{threshold:0.05}).observe(box);
+  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ build(); run(); },150); });
+  var go=function(){ build(); run(); };
+  if(document.fonts&&document.fonts.load){ document.fonts.load('100px "Cedarville Cursive"').then(go,go); } else go();
+})();
+</script>
+
+<script>
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var c=document.createElement('div'); c.className='fcur'; c.innerHTML='<i class="ring"></i><i class="pt"></i>'; document.body.appendChild(c);
+  document.documentElement.classList.add('has-fcur');
+  var ring=c.querySelector('.ring'), pt=c.querySelector('.pt'), x=0,y=0,rx=0,ry=0,raf=0;
+  function loop(){ rx+=(x-rx)*0.18; ry+=(y-ry)*0.18; ring.style.left=rx+'px'; ring.style.top=ry+'px'; pt.style.left=x+'px'; pt.style.top=y+'px'; raf=requestAnimationFrame(loop); }
+  document.addEventListener('pointermove',function(e){ x=e.clientX; y=e.clientY; if(!raf){ rx=x; ry=y; loop(); } c.classList.add('on'); c.classList.toggle('hov',!!(e.target.closest&&e.target.closest('a,button'))); });
+  document.documentElement.addEventListener('pointerleave',function(){ c.classList.remove('on'); cancelAnimationFrame(raf); raf=0; });
+})();
+</script>
+<script>
+/* Movement on hover: frames tilt and the screenshot pans with the pointer; the grid and text drift slightly */
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var bg=document.querySelector('.grid-bg');
+  document.addEventListener('pointermove',function(e){
+    var px=e.clientX/innerWidth-.5, py=e.clientY/innerHeight-.5;
+    if(bg){ bg.style.setProperty('--gx',(-px*36)+'px'); bg.style.setProperty('--gy',(-py*36)+'px'); }
+  });
+  document.querySelectorAll('.proj').forEach(function(p){
+    var f=p.querySelector('.frame'), info=p.querySelector('.info');
+    f.addEventListener('pointerenter',function(){ f.classList.add('live'); });
+    f.addEventListener('pointermove',function(e){
+      var r=f.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      f.style.setProperty('--ix',(-x*7)+'%'); f.style.setProperty('--iy',(-y*7)+'%');
+      info.style.setProperty('--nx',(x*-8)+'px'); info.style.setProperty('--ny',(y*-6)+'px');
+    });
+    f.addEventListener('pointerleave',function(){
+      f.classList.remove('live');
+      ['--ix','--iy'].forEach(function(k){ f.style.removeProperty(k); });
+      info.style.removeProperty('--nx'); info.style.removeProperty('--ny');
+    });
+  });
+})();
+</script>
+</body>
+</html>
