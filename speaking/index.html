@@ -122,6 +122,8 @@
   #pillars .milestone::before{ background:var(--lilac); border-color:var(--lilac-deep); }
   .pillars{ display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:auto auto auto auto 1fr; column-gap:24px; row-gap:0; }
   .pillar{ display:grid; grid-row:span 5; grid-template-rows:subgrid; background:var(--surface); border:1px solid rgba(56,42,60,0.14); border-radius:14px; padding:28px; transition:transform .15s, box-shadow .15s, border-color .15s; }
+  .pillar.wide{ grid-column:1 / -1; grid-row:auto; grid-template-rows:none; display:block; margin-top:24px; }
+  .pillar.wide p{ max-width:720px; margin-bottom:0; }
   .pillar:hover{ border-color:var(--ink); transform:translate(-3px,-3px); box-shadow:6px 6px 0 var(--ink); }
   .pillar .num{ font-family:'Sora', sans-serif; font-size:44px; line-height:1; color:transparent; -webkit-text-stroke:1.5px var(--lilac-deep); font-weight:800; margin-bottom:16px; display:block; }
   .pillar h3{ font-family:'Sora', sans-serif; font-size:19px; margin-bottom:10px; }
@@ -143,6 +145,7 @@
     .photos{ grid-template-columns:1fr; }
     .pillars{ grid-template-columns:1fr; grid-template-rows:none; row-gap:20px; }
     .pillar{ grid-row:auto; grid-template-rows:none; display:block; }
+    .pillar.wide{ margin-top:0; }
     .section-head, .content-col{ padding-left:0; }
     .section-head h2{ font-size:28px; }
     .log-row{ flex-direction:column; gap:2px; }
@@ -201,6 +204,11 @@
           <h3>Human Behavior &amp; Technology</h3>
           <p>How human behavior informs product decisions, how technology changes the way we work, and how design can respond to these changes.</p>
           <div><div class="label">Suggested talks</div><ul><li>Are We Designing Products or Organizational Change?</li></ul></div>
+        </div>
+        <div class="pillar wide">
+          <span class="num">04</span>
+          <h3>Design Thinking Workshops</h3>
+          <p>I facilitate innovation and collaborative problem-solving for groups. Hands-on sessions that help teams frame the right problem, understand the people behind it, and move from ideas to decisions together.</p>
         </div>
         </div>
       </div>
