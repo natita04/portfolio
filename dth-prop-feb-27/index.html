@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הצעה להאקתון Design Thinking · נטי אשר</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Cedarville+Cursive&family=Noto+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F3F2; --surface:#FFFFFF; --ink:#1B1620; --ink-soft:#665F6C; --line:#E6DCDF;
+    --pink:#C21B6B; --pink-deep:#8F1350; --pink-tint:#FBE7F0;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ font-family:'Inter',system-ui,sans-serif; font-size:15px; line-height:1.6; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; }
+
+  body > header{ position:sticky; top:0; z-index:50; background:rgba(247,243,242,0.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:18px 32px; max-width:1080px; margin:0 auto; }
+  .brand{ display:flex; align-items:center; text-decoration:none; color:var(--ink); }
+  .brand-mark{ font-family:'Cedarville Cursive',cursive; font-size:36px; line-height:1; display:inline-block; padding:6px 6px 0 2px; white-space:nowrap; transition:color .2s, transform .2s; }
+  .brand:hover{ color:var(--pink); }
+  .brand-mark span{ display:inline-block; }
+  @keyframes brand-boom{ 0%{ transform:none; } 35%{ transform:translate(var(--dx),var(--dy)) rotate(var(--r)); } 100%{ transform:none; } }
+  @media (prefers-reduced-motion:no-preference){ .brand:hover .brand-mark span{ animation:brand-boom .8s cubic-bezier(.34,1.3,.5,1); } }
+  nav ul{ list-style:none; display:flex; gap:30px; }
+  nav a{ font-family:'Sora',sans-serif; font-size:15px; text-decoration:none; color:var(--ink-soft); font-weight:500; letter-spacing:.01em; transition:color .15s; }
+  nav a:hover, nav a[aria-current]{ color:var(--pink-deep); }
+  @media(max-width:860px){ .nav-inner{ padding:14px 20px; } nav ul{ gap:12px; } nav a{ font-size:13px; white-space:nowrap; } .brand-mark{ font-size:26px; } }
+  .btn{ font-family:'Inter',sans-serif; font-size:14px; font-weight:600; padding:13px 22px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .12s, background .15s, color .15s; }
+  .btn-ghost{ border:1.5px solid var(--ink); color:var(--ink); background:var(--bg); box-shadow:4px 4px 0 var(--ink); }
+  .btn-ghost:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
+  .btn-ghost:hover{ background:var(--ink); color:#fff; }
+  .dl-wrap{ position:sticky; bottom:-24px; height:48px; z-index:60; }
+  .cv-dl{ position:absolute; left:50%; bottom:48px; transform:translateX(-50%); white-space:nowrap; }
+  .cv-dl:active{ transform:translate(calc(-50% + 2px),2px); }
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; position:relative; }
+  .thread{ position:absolute; left:0; top:0; bottom:0; width:1px; background:linear-gradient(to bottom, transparent, var(--line) 40px, var(--line) calc(100% - 40px), transparent); display:none; }
+  @media(min-width:960px){ .thread{display:block;} }
+  .milestone{ position:relative; }
+  .milestone::before{ content:""; position:absolute; left:-38px; top:6px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--pink); }
+  @keyframes beat{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.25); } }
+  .foot-alt{ background:var(--bg); position:relative; border-top:1px solid var(--line); padding:84px 0 0; overflow:hidden; font-size:15px; }
+  .foot-alt .wrap{ display:block; }
+  .foot-alt .foot-row{ display:flex; justify-content:space-between; align-items:flex-start; padding-left:56px; gap:12px 24px; flex-wrap:wrap; }
+  .foot-alt p{ margin:0; }
+  .foot-alt .heart{ display:inline-block; color:var(--pink); animation:beat 1.8s ease-in-out infinite; }
+  @keyframes beat{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.25); } }
+  .foot-alt ul{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 24px; padding-top:6px; }
+  .foot-alt a{ color:var(--ink); text-decoration:none; font-weight:500; border-bottom:1px solid transparent; transition:color .2s, border-color .2s; }
+  .foot-alt a:hover{ color:var(--pink); border-color:var(--pink); }
+  .foot-alt a span{ display:inline-block; margin-left:3px; transition:transform .2s; }
+  .foot-alt a:hover span{ transform:translate(2px,-2px); }
+  .foot-alt a.dl:hover span{ transform:translateY(2px); }
+  .foot-alt .milestone::before{ left:-94px; }
+  .foot-name{ position:relative; margin-top:56px; overflow:hidden; }
+  .foot-name canvas{ display:block; width:100%; }
+  @media(max-width:720px){ .milestone::before{ display:none; } .foot-alt .foot-row{ padding-left:0; } .foot-alt ul{ justify-content:flex-start; } }
+
+  .sheet{ max-width:860px; margin:32px auto 90px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:56px 64px; position:relative; isolation:isolate; }
+  .sheet::before{ content:""; position:absolute; left:0; right:0; top:0; height:340px; z-index:-1; pointer-events:none; border-radius:12px 12px 0 0; background-image:linear-gradient(rgba(194,27,107,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(194,27,107,.16) 1px,transparent 1px); background-size:32px 32px; -webkit-mask-image:linear-gradient(180deg,#000 0,transparent 100%); mask-image:linear-gradient(180deg,#000 0,transparent 100%); }
+  h1{ font-family:'Cedarville Cursive',cursive; font-size:54px; font-weight:400; line-height:1.1; }
+  .role{ margin-top:8px; font-family:'Sora',sans-serif; font-size:16px; font-weight:500; color:var(--pink-deep); }
+  .summary{ margin-top:22px; display:grid; gap:10px; color:var(--ink); }
+  .contact{ margin-top:20px; display:flex; flex-wrap:wrap; gap:4px 18px; font-size:13px; color:var(--ink); }
+  .contact a{ text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); }
+  .contact a:hover{ color:var(--pink-deep); border-color:var(--pink); }
+
+  section{ margin-top:34px; padding-top:24px; }
+  h2{ font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--pink-deep); margin-bottom:16px; }
+  h2::before{ content:""; display:inline-block; width:22px; height:2px; background:currentColor; vertical-align:middle; margin-right:10px; }
+  .foot-alt h2{ font-family:'Sora',sans-serif; font-size:28px; font-weight:600; letter-spacing:normal; text-transform:none; margin-bottom:0; }
+  .foot-alt h2::before{ display:none; }
+  h3{ font-family:'Sora',sans-serif; font-size:16px; font-weight:600; line-height:1.35; }
+  .when{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink); margin-top:2px; }
+  .job{ break-inside:avoid; }
+  .job + .job{ margin-top:22px; }
+  ul{ margin-top:8px; padding-left:18px; display:grid; gap:4px; }
+  li::marker{ color:var(--pink); }
+  .talks{ list-style:none; padding:0; gap:8px; }
+  .talks li{ display:flex; justify-content:space-between; gap:20px; }
+  .talks .when{ margin:0; flex-shrink:0; padding-top:2px; }
+  .note{ margin-bottom:14px; color:var(--ink); }
+  dl{ display:grid; gap:12px; }
+  dt{ font-weight:600; }
+  dd{ color:var(--ink); }
+  .plain{ list-style:none; padding:0; }
+
+  @media (max-width:640px){
+    .sheet{ padding:32px 22px; margin:16px 12px 90px; }
+    h1{ font-size:44px; }
+    .talks li{ flex-direction:column; gap:0; }
+  }
+
+  @page{ size:A4; margin:12mm 0; }
+  @page :first{ margin:0 0 12mm; }
+  @media print{
+    body{ background:transparent; font-size:9.6pt; line-height:1.38; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body > header, .dl-wrap, .foot-alt{ display:none; }
+    .sheet::before{ display:none; }
+    .sheet{ margin:0; max-width:none; border:0; border-radius:0; padding:12mm 14mm 12mm; background:none; }
+    h1{ font-size:38pt; }
+    section{ margin-top:10px; padding-top:8px; break-inside:avoid; }
+    #pro{ margin-top:22px; padding-top:16px; }
+    section:nth-of-type(n+3){ margin-top:22px; }
+    .summary{ margin-top:14px; gap:6px; }
+    .contact{ margin-top:12px; }
+    ul{ margin-top:5px; gap:2px; }
+    h3{ font-size:11.5pt; }
+    h2{ margin-bottom:8px; }
+    .job + .job{ margin-top:15px; }
+    #pro{ break-inside:auto; }
+    .contact a{ border:0; border-bottom:1px solid var(--ink); }
+    a{ text-decoration:none; }
+  }
+
+  /* Hebrew / RTL overrides */
+  .sheet{ font-family:'Noto Sans Hebrew','Inter',system-ui,sans-serif; }
+  .sheet h1{ font-family:'Noto Sans Hebrew','Sora',sans-serif; font-size:34px; font-weight:700; line-height:1.25; }
+  .sheet h2{ letter-spacing:0; font-family:'Noto Sans Hebrew','Sora',sans-serif; font-size:14px; font-weight:600; text-transform:none; }
+  .sheet h2::before{ margin-right:0; margin-inline-end:10px; }
+  .sheet ul{ padding-left:0; padding-inline-start:18px; }
+  .sheet .note strong{ font-family:'Noto Sans Hebrew','Sora',sans-serif; font-weight:600; }
+  .sheet .role{ font-family:'Noto Sans Hebrew','Sora',sans-serif; }
+  .sheet h3, .sheet dt{ font-family:'Noto Sans Hebrew','Sora',sans-serif; }
+  @media (max-width:640px){ .sheet h1{ font-size:26px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="../" aria-label="Nati Asher, home"><span class="brand-mark" aria-hidden="true"><span style="--dx:-10px;--dy:-7px;--r:-16deg">N</span><span style="--dx:-5px;--dy:9px;--r:12deg">a</span><span style="--dx:3px;--dy:-10px;--r:-10deg">t</span><span style="--dx:8px;--dy:6px;--r:18deg">i</span> <span style="--dx:-7px;--dy:8px;--r:-14deg">A</span><span style="--dx:-2px;--dy:-10px;--r:11deg">s</span><span style="--dx:6px;--dy:10px;--r:-12deg">h</span><span style="--dx:10px;--dy:-6px;--r:16deg">e</span><span style="--dx:13px;--dy:7px;--r:-18deg">r</span></span></a>
+    <nav><ul>
+      <li><a href="../ai-lab/">AI Lab</a></li>
+      <li><a href="../speaking/">Public speaking</a></li>
+      <li><a href="./">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main class="sheet" dir="rtl">
+  <header>
+    <h1>הצעה לתכנון והנחיית האקתון Design Thinking עבור [  ]</h1>
+    <p class="role">בהנחיית נטי אשר</p>
+  </header>
+
+  <section>
+    <h2>מטרת הפעילות</h2>
+    <div class="summary">
+      <p>האקתון חווייתי ומעשי בן יומיים, המבוסס על מתודולוגיית החשיבה העיצובית (Design Thinking), שמטרתו להקנות למשתתפים כלים לפתרון בעיות מורכבות, לפיתוח חשיבה יצירתית ולגיבוש פתרונות חדשניים המבוססים על הבנת הצרכים של קהל היעד.</p>
+      <p>במהלך ההאקתון המשתתפים יתנסו בתהליך עבודה מובנה, תוך שיתוף פעולה בקבוצות והתמודדות עם אתגרים הרלוונטיים לעולמם.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>מהלך הפעילות</h2>
+    <div class="job">
+      <h3>יום ראשון: הבנת האתגר ופיתוח רעיונות</h3>
+      <ul>
+        <li>היכרות עם עקרונות החשיבה העיצובית.</li>
+        <li>הבנת הצרכים, האתגרים ונקודת המבט של קהל היעד.</li>
+        <li>זיהוי הזדמנויות והגדרת הבעיה.</li>
+        <li>שימוש בכלים לחשיבה יצירתית ולפיתוח רעיונות.</li>
+        <li>תעדוף רעיונות ובחירת כיוון לפיתוח.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>יום שני: פיתוח, התנסות והצגת פתרונות</h3>
+      <ul>
+        <li>פיתוח קונספטים והמחשת הפתרונות באמצעות אבות-טיפוס.</li>
+        <li>קבלת משוב, בחינת הנחות עבודה ושיפור הרעיונות.</li>
+        <li>גיבוש כיוונים להמשך פיתוח והטמעה.</li>
+        <li>הצגת התוצרים.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>תוצרים צפויים</h2>
+    <ul>
+      <li>היכרות מעשית עם מתודולוגיית Design Thinking.</li>
+      <li>רכישת כלים לפתרון בעיות, חשיבה יצירתית ועבודה שיתופית.</li>
+      <li>הגדרת אתגרים וגיבוש רעיונות לפתרונם.</li>
+      <li>פיתוח קונספטים ואבות-טיפוס ראשוניים.</li>
+      <li>זיהוי הזדמנויות להמשך עבודה.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>היקף השירות והעלות</h2>
+    <p class="note"><strong>עלות כוללת: 9,000 ₪ + מע״מ, ככל שחל.</strong></p>
+    <h3>המחיר כולל</h3>
+    <ul>
+      <li>פגישת אפיון מקדימה ותיאום ציפיות.</li>
+      <li>בניית תכנית פעילות המותאמת לקהל היעד, לצורכי הארגון ולמטרות ההאקתון.</li>
+      <li>פיתוח תכנים, מצגות, תרגילים ותבניות עבודה.</li>
+      <li>התאמת כלי העבודה, לרבות שילוב כלי בינה מלאכותית בהתאם לצורך ולזמינותם.</li>
+      <li>הנחיה מקצועית של שני ימי פעילות מלאים בעברית.</li>
+      <li>ליווי מקצועי של הקבוצות לאורך הפעילות.</li>
+      <li>הנחיית הצגת התוצרים ומתן משוב.</li>
+    </ul>
+    <p class="note" style="margin-top:14px">הצעת המחיר מבוססת על קבוצה של עד 20 משתתפים ובהנחיית מנחה אחת.</p>
+    <p class="note">המחיר אינו כולל השכרת חלל, ציוד, הדפסות, חומרי יצירה, רישיונות תוכנה, מנחים נוספים או הפקת דוח מסכם לאחר האירוע.</p>
+  </section>
+
+  <section>
+    <h2>על המנחה</h2>
+    <div class="summary">
+      <p>נטי אשר, מנהלת בכירה בתחום עיצוב המוצר ב-Salesforce, בעלת ניסיון בהובלת צוותי עיצוב, תהליכי חדשנות, פיתוח מוצרים דיגיטליים והנחיית תהליכי עבודה בשיתוף צוותים רב-תחומיים.</p>
+      <p>בעלת הסמכה ב-Design Thinking מטעם ארגון Discovers משנת 2020.</p>
+      <p>תכנית הפעילות הסופית תיקבע לאחר פגישת אפיון ותיאום ציפיות, בהתאם למאפייני המשתתפים ולמטרות הארגון.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot-alt" id="contact">
+  <div class="wrap">
+    <div class="thread"></div>
+    <div class="foot-row">
+      <div class="milestone">
+        <span class="kicker" style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--pink-deep); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:10px;">Let's talk</span>
+        <h2 style="font-family:'Sora',sans-serif; font-size:28px; line-height:1.3; max-width:760px; color:var(--ink);">Open to conversations about design leadership, scaling design orgs, or your next hire.</h2>
+      </div>
+      <ul>
+        <li><a href="mailto:nati04@gmail.com">Email <span>&nearr;</span></a></li>
+        <li><a href="https://www.linkedin.com/in/natiasher/" target="_blank" rel="noopener">LinkedIn <span>&nearr;</span></a></li>
+        <li><a href="https://natiasher.medium.com/" target="_blank" rel="noopener">Medium <span>&nearr;</span></a></li>
+        <li><a href="https://wa.me/972543124112" target="_blank" rel="noopener">WhatsApp <span>&nearr;</span></a></li>
+        <li><a href="https://www.instagram.com/ursulita04/" target="_blank" rel="noopener">Instagram <span>&nearr;</span></a></li>
+        <li><a href="https://github.com/natita04" target="_blank" rel="noopener">GitHub <span>&nearr;</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-name" id="footName" aria-hidden="true"><canvas></canvas></div>
+</footer>
+<script>
+/* Big cursive name drawn as dots; dots scatter away from the cursor and spring back. */
+(function(){
+  var box=document.getElementById('footName'); if(!box) return;
+  var cv=box.querySelector('canvas'), ctx=cv.getContext('2d');
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var dots=[], W=0, H=0, dpr=1, mouse={x:-999,y:-999}, raf=0, visible=false, ink='#1B1620', started=false;
+  function build(){
+    var w=box.clientWidth; if(!w) return;
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    var text='Nati Asher', family='"Cedarville Cursive", cursive';
+    var m=document.createElement('canvas').getContext('2d');
+    m.font='200px '+family; var tw=m.measureText(text).width;
+    var fs=200*(w*0.96)/tw;
+    m.font=fs+'px '+family;
+    var mm=m.measureText(text), asc=Math.ceil(mm.actualBoundingBoxAscent), desc=Math.ceil(Math.max(0,mm.actualBoundingBoxDescent));
+    var pad=6; H=asc+desc+pad*2; W=w;
+    var off=document.createElement('canvas'); off.width=W; off.height=H;
+    var o=off.getContext('2d'); o.font=m.font; o.fillStyle='#000'; o.textBaseline='alphabetic';
+    var x0=(W-mm.width)/2; o.fillText(text,x0,asc+pad);
+    var data=o.getImageData(0,0,W,H).data, step=Math.max(3,Math.round(W/260));
+    dots=[];
+    for(var y=0;y<H;y+=step){ for(var x=0;x<W;x+=step){
+      if(data[((y|0)*W+(x|0))*4+3]>110){
+        dots.push({hx:x,hy:y,x:reduce?x:x+(Math.random()-.5)*W*0.6,y:reduce?y:y-Math.random()*H*1.5,vx:0,vy:0,r:step*0.36});
+      }
+    }}
+    cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px';
+    box.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle=ink; ctx.beginPath();
+    for(var i=0;i<dots.length;i++){ var d=dots[i]; ctx.moveTo(d.x+d.r,d.y); ctx.arc(d.x,d.y,d.r,0,6.2832); }
+    ctx.fill();
+  }
+  function tick(){
+    var R=90, R2=R*R;
+    for(var i=0;i<dots.length;i++){
+      var d=dots[i], dx=d.x-mouse.x, dy=d.y-mouse.y, q=dx*dx+dy*dy;
+      if(q<R2){ var q1=Math.sqrt(q)||1, f=(1-q1/R)*6; d.vx+=dx/q1*f; d.vy+=dy/q1*f; }
+      d.vx+=(d.hx-d.x)*0.06; d.vy+=(d.hy-d.y)*0.06; d.vx*=0.82; d.vy*=0.82; d.x+=d.vx; d.y+=d.vy;
+    }
+    draw();
+    raf=visible?requestAnimationFrame(tick):0;
+  }
+  function run(){ if(!reduce && !raf && visible) raf=requestAnimationFrame(tick); }
+  box.addEventListener('pointermove',function(e){ var r=cv.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
+  box.addEventListener('pointerleave',function(){ mouse.x=mouse.y=-999; });
+  new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible){ run(); } },{threshold:0.05}).observe(box);
+  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ build(); run(); },150); });
+  var go=function(){ build(); run(); };
+  if(document.fonts&&document.fonts.load){ document.fonts.load('100px "Cedarville Cursive"').then(go,go); } else go();
+})();
+</script>
+
+</body>
+</html>
