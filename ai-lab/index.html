@@ -225,8 +225,17 @@
     ctx.setTransform(dpr,0,0,dpr,0,0);
     draw();
   }
+  /* Slow colour cycle for the footer name: pink -> purple -> orange -> pink, 8s loop. */
+  var pal=[[194,27,107],[126,92,154],[255,122,61]], CYCLE=8000;
+  function cycleColor(){
+    if(reduce) return 'rgb('+pal[0].join(',')+')';
+    var p=((performance.now()%CYCLE)/CYCLE)*pal.length, i=Math.floor(p), f=p-i;
+    f=(1-Math.cos(f*Math.PI))/2;
+    var a=pal[i], b=pal[(i+1)%pal.length];
+    return 'rgb('+Math.round(a[0]+(b[0]-a[0])*f)+','+Math.round(a[1]+(b[1]-a[1])*f)+','+Math.round(a[2]+(b[2]-a[2])*f)+')';
+  }
   function draw(){
-    ctx.clearRect(0,0,W,H); ctx.fillStyle=ink; ctx.beginPath();
+    ctx.clearRect(0,0,W,H); ctx.fillStyle=cycleColor(); ctx.beginPath();
     for(var i=0;i<dots.length;i++){ var d=dots[i]; ctx.moveTo(d.x+d.r,d.y); ctx.arc(d.x,d.y,d.r,0,6.2832); }
     ctx.fill();
   }
