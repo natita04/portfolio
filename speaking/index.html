@@ -151,18 +151,34 @@
     .log-row{ flex-direction:column; gap:2px; }
     .milestone::before{ display:none; }
   }
+  /* Mobile menu: three-line button pinned right, links drop down */
+  .nav-toggle{ display:none; }
+  @media (max-width:720px){
+    .nav-inner{ position:relative; }
+    .nav-toggle{ display:inline-flex; flex-direction:column; justify-content:center; gap:5px; width:44px; height:44px; margin-right:-10px; padding:0 10px; background:none; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .nav-toggle span{ display:block; height:2px; width:100%; background:var(--ink); border-radius:2px; transition:transform .2s, opacity .2s; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+    .nav-inner nav{ display:none; position:absolute; top:100%; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--line); padding:6px 20px 14px; }
+    .nav-inner.nav-open nav{ display:block; }
+    .nav-inner nav ul{ flex-direction:column; gap:0; }
+    .nav-inner nav li + li{ border-top:1px solid var(--line); }
+    .nav-inner nav a{ display:block; padding:14px 0; font-size:16px; }
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="nav-inner">
     <a class="brand" href="../" aria-label="Nati Asher, home"><span class="brand-mark" aria-hidden="true"><span style="--dx:-10px;--dy:-7px;--r:-16deg">N</span><span style="--dx:-5px;--dy:9px;--r:12deg">a</span><span style="--dx:3px;--dy:-10px;--r:-10deg">t</span><span style="--dx:8px;--dy:6px;--r:18deg">i</span> <span style="--dx:-7px;--dy:8px;--r:-14deg">A</span><span style="--dx:-2px;--dy:-10px;--r:11deg">s</span><span style="--dx:6px;--dy:10px;--r:-12deg">h</span><span style="--dx:10px;--dy:-6px;--r:16deg">e</span><span style="--dx:13px;--dy:7px;--r:-18deg">r</span></span></a>
-    <nav><ul>
+    <nav id="site-nav"><ul>
       <li><a href="../ai-lab/">AI Lab</a></li>
       <li><a href="./" aria-current="page">Public speaking</a></li>
       <li><a href="../cv/">Resume</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul></nav>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -364,6 +380,17 @@
       info.style.removeProperty('--nx'); info.style.removeProperty('--ny');
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var inner=document.querySelector('.nav-inner'); if(!inner) return;
+  var b=inner.querySelector('.nav-toggle'), nav=inner.querySelector('nav');
+  function set(o){ inner.classList.toggle('nav-open',o); b.setAttribute('aria-expanded',o); }
+  b.addEventListener('click',function(){ set(!inner.classList.contains('nav-open')); });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+  window.addEventListener('resize',function(){ if(window.innerWidth>720) set(false); });
 })();
 </script>
 </body>
