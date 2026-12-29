@@ -139,6 +139,8 @@
   .sheet h3, .sheet dt{ font-family:'Noto Sans Hebrew','Sora',sans-serif; }
   @media (max-width:640px){ .sheet h1{ font-size:26px; } }
   .sheet .ico{ color:var(--ink-soft); vertical-align:-3px; margin-inline-end:8px; }
+  .sheet .total{ font-size:22px; line-height:1.35; }
+  .sheet h3.inc{ font-family:inherit; font-size:1em; font-weight:400; }
   .sheet .by{ margin-top:4px; font-size:14px; color:var(--ink-soft); }
   .sheet ol{ margin-top:8px; padding-inline-start:22px; display:grid; gap:4px; }
   .sheet ol li::marker{ color:var(--pink); font-weight:600; }
@@ -277,8 +279,8 @@
 
   <section>
     <h2>הצעת מחיר</h2>
-    <p class="note"><strong>עלות כוללת: 7,000 ₪ + מע״מ, ככל שחל.</strong></p>
-    <h3>המחיר כולל</h3>
+    <p class="note total"><strong>עלות כוללת: 7,000 ₪ + מע״מ, ככל שחל.</strong></p>
+    <h3 class="inc">המחיר כולל</h3>
     <ul>
       <li>שיחות רקע, הבנה ארגונית והכנה אסטרטגית.</li>
       <li>עיון בחומרי הרקע ובסילבוסים, והתאמת התכנית ליעדי הרטריט.</li>
