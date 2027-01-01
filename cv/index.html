@@ -15,31 +15,35 @@
   :root{
     --bg:#F7F3F2; --surface:#FFFFFF; --ink:#1B1620; --ink-soft:#665F6C; --line:#E6DCDF;
     --pink:#C21B6B; --pink-deep:#8F1350; --pink-tint:#FBE7F0;
+    --plum:#382A3C; --line-strong:rgba(27,22,32,.24); --radius-control:8px; --ease:cubic-bezier(.2,.6,.2,1);
   }
+  ::selection{ background:var(--pink); color:#fff; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--pink); outline-offset:3px; border-radius:4px; }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ -webkit-text-size-adjust:100%; }
   body{ font-family:'Inter',system-ui,sans-serif; font-size:15px; line-height:1.6; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
   a{ color:inherit; }
 
   body > header{ position:sticky; top:0; z-index:50; background:rgba(247,243,242,0.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
-  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:18px 32px; max-width:1080px; margin:0 auto; }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:16px 32px; max-width:1080px; margin:0 auto; }
   .brand{ display:flex; align-items:center; text-decoration:none; color:var(--ink); }
-  .brand-mark{ font-family:'Cedarville Cursive',cursive; font-size:36px; line-height:1; display:inline-block; padding:6px 6px 0 2px; white-space:nowrap; transition:color .2s, transform .2s; }
+  .brand-mark{ font-family:'Cedarville Cursive',cursive; font-size:36px; line-height:1; display:inline-block; padding:6px 6px 0 2px; white-space:nowrap; transition:color .15s var(--ease); }
   .brand:hover{ color:var(--pink); }
   .brand-mark span{ display:inline-block; }
   @keyframes brand-boom{ 0%{ transform:none; } 35%{ transform:translate(var(--dx),var(--dy)) rotate(var(--r)); } 100%{ transform:none; } }
   @media (prefers-reduced-motion:no-preference){ .brand:hover .brand-mark span{ animation:brand-boom .8s cubic-bezier(.34,1.3,.5,1); } }
-  nav ul{ list-style:none; display:flex; gap:30px; }
-  nav a{ font-family:'Sora',sans-serif; font-size:15px; text-decoration:none; color:var(--ink-soft); font-weight:500; letter-spacing:.01em; transition:color .15s; }
+  nav ul{ list-style:none; display:flex; gap:32px; }
+  nav a{ font-family:'Sora',sans-serif; font-size:15px; text-decoration:none; color:var(--ink-soft); font-weight:500; transition:color .15s var(--ease); }
   nav a:hover, nav a[aria-current]{ color:var(--pink-deep); }
+  nav a[aria-current]{ color:var(--ink); }
   @media(max-width:860px){ .nav-inner{ padding:14px 20px; } nav ul{ gap:12px; } nav a{ font-size:13px; white-space:nowrap; } .brand-mark{ font-size:26px; } }
-  .btn{ font-family:'Inter',sans-serif; font-size:14px; font-weight:600; padding:13px 22px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .12s, background .15s, color .15s; }
-  .btn-ghost{ border:1.5px solid var(--ink); color:var(--ink); background:var(--bg); box-shadow:4px 4px 0 var(--ink); }
-  .btn-ghost:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
-  .btn-ghost:hover{ background:var(--ink); color:#fff; }
+  .btn{ font-family:'Inter',sans-serif; font-size:14px; font-weight:600; padding:12px 20px; border-radius:var(--radius-control); text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:background-color .15s var(--ease), color .15s var(--ease), transform .15s var(--ease); }
+  .btn-ghost{ background:var(--ink); color:#fff; font-weight:500; }
+  .btn-ghost:active{ transform:scale(.98); }
+  .btn-ghost:hover{ background:var(--plum); }
   .dl-wrap{ position:sticky; bottom:-24px; height:48px; z-index:60; }
   .cv-dl{ position:absolute; left:50%; bottom:48px; transform:translateX(-50%); white-space:nowrap; }
-  .cv-dl:active{ transform:translate(calc(-50% + 2px),2px); }
+  .cv-dl:active{ transform:translateX(-50%) scale(.98); }
 
   .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; position:relative; }
   .thread{ position:absolute; left:0; top:0; bottom:0; width:1px; background:linear-gradient(to bottom, transparent, var(--line) 40px, var(--line) calc(100% - 40px), transparent); display:none; }
@@ -47,16 +51,16 @@
   .milestone{ position:relative; }
   .milestone::before{ content:""; position:absolute; left:-38px; top:6px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--pink); }
   @keyframes beat{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.25); } }
-  .foot-alt{ background:var(--bg); position:relative; border-top:1px solid var(--line); padding:84px 0 0; overflow:hidden; font-size:15px; }
+  .foot-alt{ background:var(--bg); position:relative; border-top:1px solid var(--line); padding:96px 0 0; overflow:hidden; font-size:15px; }
   .foot-alt .wrap{ display:block; }
   .foot-alt .foot-row{ display:flex; justify-content:space-between; align-items:flex-start; padding-left:56px; gap:12px 24px; flex-wrap:wrap; }
   .foot-alt p{ margin:0; }
   .foot-alt .heart{ display:inline-block; color:var(--pink); animation:beat 1.8s ease-in-out infinite; }
   @keyframes beat{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.25); } }
   .foot-alt ul{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 24px; padding-top:6px; }
-  .foot-alt a{ color:var(--ink); text-decoration:none; font-weight:500; border-bottom:1px solid transparent; transition:color .2s, border-color .2s; }
+  .foot-alt a{ color:var(--ink); text-decoration:none; font-weight:500; border-bottom:1px solid transparent; transition:color .15s var(--ease), border-color .15s var(--ease); }
   .foot-alt a:hover{ color:var(--pink); border-color:var(--pink); }
-  .foot-alt a span{ display:inline-block; margin-left:3px; transition:transform .2s; }
+  .foot-alt a span{ display:inline-block; margin-left:4px; transition:transform .2s var(--ease); }
   .foot-alt a:hover span{ transform:translate(2px,-2px); }
   .foot-alt a.dl:hover span{ transform:translateY(2px); }
   .foot-alt .milestone::before{ left:-94px; }
@@ -74,9 +78,10 @@
   .contact a:hover{ color:var(--pink-deep); border-color:var(--pink); }
 
   section{ margin-top:34px; padding-top:24px; }
-  h2{ font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--pink-deep); margin-bottom:16px; }
+  h2{ font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:500; color:var(--pink-deep); margin-bottom:16px; }
   h2::before{ content:""; display:inline-block; width:22px; height:2px; background:currentColor; vertical-align:middle; margin-right:10px; }
-  .foot-alt h2{ font-family:'Sora',sans-serif; font-size:28px; font-weight:600; letter-spacing:normal; text-transform:none; margin-bottom:0; }
+  .foot-alt .kicker{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--pink-deep); display:block; margin-bottom:8px; }
+  .foot-alt h2{ font-family:'Sora',sans-serif; font-size:28px; font-weight:600; line-height:1.3; letter-spacing:-0.01em; text-transform:none; max-width:760px; color:var(--ink); margin-bottom:0; }
   .foot-alt h2::before{ display:none; }
   h3{ font-family:'Sora',sans-serif; font-size:16px; font-weight:600; line-height:1.35; }
   .when{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink); margin-top:2px; }
@@ -171,7 +176,7 @@
   </header>
 
   <section>
-    <h2>Core Expertise</h2>
+    <h2>Core expertise</h2>
     <dl>
       <div><dt>Leadership &amp; Organization</dt><dd>Design leadership, team building and scaling, talent development, mentoring, organizational culture, cross-functional leadership.</dd></div>
       <div><dt>Strategy &amp; Product</dt><dd>Product strategy, design strategy, enterprise UX, stakeholder alignment, roadmap development, business-oriented design, complex workflows.</dd></div>
@@ -181,7 +186,7 @@
   </section>
 
   <section id="pro">
-    <h2>Professional Experience</h2>
+    <h2>Professional experience</h2>
 
     <div class="job">
       <div class="job-head"><div><h3>Senior Director, Product Design at Salesforce, Field Service</h3>
@@ -238,7 +243,7 @@
   </section>
 
   <section id="speaking">
-    <h2>Selected Speaking &amp; Thought Leadership</h2>
+    <h2>Selected speaking &amp; thought leadership</h2>
     <p class="note">Active contributor to the design community through public speaking, writing, mentoring, and a podcast exploring the realities of UX management.</p>
     <ul class="talks">
       <li><span>Strategies to Speak Business and Elevate UX</span><span class="when">WebExpo, May 2024</span></li>
@@ -261,7 +266,7 @@
   </section>
 
   <section>
-    <h2>Technical Fluency</h2>
+    <h2>Technical fluency</h2>
     <p>Figma, Cursor, Claude Code, ChatGPT, Gemini, Midjourney, Vercel, Supabase, GitHub, Resend, Miro, Notion, Airtable, Mixpanel, Google Analytics.</p>
   </section>
 
@@ -281,8 +286,8 @@
     <div class="thread"></div>
     <div class="foot-row">
       <div class="milestone">
-        <span class="kicker" style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--pink-deep); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:10px;">Let's talk</span>
-        <h2 style="font-family:'Sora',sans-serif; font-size:28px; line-height:1.3; max-width:760px; color:var(--ink);">Open to conversations about design leadership, scaling design orgs, or your next hire.</h2>
+        <span class="kicker">Let's talk</span>
+        <h2>Open to conversations about design leadership, scaling design orgs, or your next hire.</h2>
       </div>
       <ul>
         <li><a href="mailto:nati04@gmail.com">Email <span>&nearr;</span></a></li>
